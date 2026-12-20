@@ -1,0 +1,18 @@
+{
+  "watchlist": ["ETHUSDT", "XRPUSDT"],
+  "timeframes": ["5m", "15m"],
+  "enable_multi_tf": true,
+  "structure_lookback": 10,
+  "pattern1": {
+    "enabled": true,
+    "max_body_ratio": 0.35,
+    "min_wick_to_body": 2.0,
+    "min_wick_to_range": 0.50
+  },
+  "pattern2": {
+    "enabled": true,
+    "min_pullback_candles": 1,
+    "max_pullback_candles": 4
+  },
+  "ntfy_topic": "replace-with-your-secret-topic-name"
+}
