@@ -14,5 +14,5 @@
     "min_pullback_candles": 1,
     "max_pullback_candles": 4
   },
-  "ntfy_topic": No2Screen
+  "ntfy_topic": "No2Screen"
 }
