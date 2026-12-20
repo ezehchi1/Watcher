@@ -26,6 +26,12 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Sync latest state
+        run: git pull --rebase --autostash origin main
+
+      - name: Run tests
+        run: python -m unittest discover -v
+
       - name: Run watcher
         run: python watcher.py
 
@@ -39,7 +45,8 @@ jobs:
           fi
           git commit -m "Update alerts"
           for i in 1 2 3; do
-            git pull --rebase --autostash origin main
+            git fetch origin main
+            git rebase origin/main
             if git push origin HEAD:main; then
               exit 0
             fi
