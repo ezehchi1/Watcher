@@ -4,10 +4,7 @@
   "enable_multi_tf": true,
   "structure_lookback": 10,
   "pattern1": {
-    "enabled": true,
-    "max_body_ratio": 0.45,
-    "min_wick_to_body": 1.5,
-    "min_wick_to_range": 0.40
+    "enabled": true
   },
   "pattern2": {
     "enabled": true,

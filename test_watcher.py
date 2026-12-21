@@ -50,17 +50,25 @@ class WatcherTests(unittest.TestCase):
         self.assertEqual(watcher.get_structure_trend(up, 10), "UPTREND")
         self.assertEqual(watcher.get_structure_trend(down, 10), "DOWNTREND")
 
-    def test_pattern_1_detects_bullish_and_bearish_rejection(self):
-        cfg = {
-            "max_body_ratio": 0.35,
-            "min_wick_to_body": 2.0,
-            "min_wick_to_range": 0.50,
-        }
-        bullish = [candle(1, 10, 12, 8, 10.2), candle(2, 10.2, 13, 10.1, 12)]
-        bearish = [candle(1, 10, 12, 8, 9.8), candle(2, 9.8, 9.9, 7, 8)]
+    def test_pattern_1_detects_body_breaks_without_using_wicks(self):
+        bullish = [candle(1, 12, 30, 1, 10), candle(2, 10, 14, 9, 13)]
+        bearish = [candle(1, 10, 30, 1, 12), candle(2, 12, 13, 8, 9)]
 
-        self.assertEqual(watcher.check_pattern_1(bullish, cfg)[0], "P1_BULL")
-        self.assertEqual(watcher.check_pattern_1(bearish, cfg)[0], "P1_BEAR")
+        self.assertEqual(watcher.check_pattern_1(bullish)[0], "P1_BULL")
+        self.assertEqual(watcher.check_pattern_1(bearish)[0], "P1_BEAR")
+
+    def test_pattern_1_allows_same_color_candles_and_only_alerts_on_break(self):
+        candles = [
+            candle(1, 12, 13, 9, 10),
+            candle(2, 10, 11, 9, 11),
+            candle(3, 11, 14, 10, 13),
+        ]
+
+        self.assertIsNone(watcher.check_pattern_1(candles[:2]))
+        self.assertEqual(watcher.check_pattern_1(candles)[0], "P1_BULL")
+        self.assertIsNone(
+            watcher.check_pattern_1(candles + [candle(4, 12, 14, 11, 13)])
+        )
 
     def test_pattern_2_detects_bullish_and_bearish_engulfing(self):
         cfg = {"min_pullback_candles": 1, "max_pullback_candles": 4}
@@ -86,12 +94,7 @@ class WatcherTests(unittest.TestCase):
             "timeframes": ["5m"],
             "enable_multi_tf": False,
             "structure_lookback": 10,
-            "pattern1": {
-                "enabled": True,
-                "max_body_ratio": 0.35,
-                "min_wick_to_body": 2.0,
-                "min_wick_to_range": 0.50,
-            },
+            "pattern1": {"enabled": True},
             "pattern2": {"enabled": False, "min_pullback_candles": 1, "max_pullback_candles": 4},
             "ntfy_topic": "test-topic",
         }
@@ -99,7 +102,7 @@ class WatcherTests(unittest.TestCase):
             candle(i, 10 + i * 0.1, 11 + i * 0.1, 9 + i * 0.1, 10.5 + i * 0.1)
             for i in range(20)
         ]
-        candles[-2] = candle(19, 10.2, 12, 8.2, 10.2)
+        candles[-2] = candle(19, 10.2, 12, 8.2, 9.8)
         candles[-1] = candle(20, 10.2, 13, 10.1, 12)
 
         with tempfile.TemporaryDirectory() as directory:

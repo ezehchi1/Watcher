@@ -56,40 +56,41 @@ def is_bearish(c) -> bool:
     return c["close"] < c["open"]
 
 
-def check_pattern_1(candles, cfg):
-    """Rejection wick candle (i-1) + confirmed directional close (i)."""
-    prev_c = candles[-2]
+def check_pattern_1(candles):
+    """Alert when a same-color close first breaks the previous opposite candle's body."""
     curr_c = candles[-1]
-    rng = prev_c["high"] - prev_c["low"]
-    if rng <= 0:
+    if is_bullish(curr_c):
+        direction = "BULL"
+        opposite = is_bearish
+        same_direction = is_bullish
+        boundary = max
+        label = "Bullish Body Break"
+    elif is_bearish(curr_c):
+        direction = "BEAR"
+        opposite = is_bullish
+        same_direction = is_bearish
+        boundary = min
+        label = "Bearish Body Break"
+    else:
         return None
 
-    body = abs(prev_c["close"] - prev_c["open"])
-    upper_wick = prev_c["high"] - max(prev_c["open"], prev_c["close"])
-    lower_wick = min(prev_c["open"], prev_c["close"]) - prev_c["low"]
-
-    small_body = body <= cfg["max_body_ratio"] * rng
-    if not small_body:
+    prev_idx = len(candles) - 2
+    while prev_idx >= 0 and same_direction(candles[prev_idx]):
+        prev_idx -= 1
+    if prev_idx < 0 or not opposite(candles[prev_idx]):
         return None
 
-    # Bullish rejection (long lower wick) + green confirmation close
-    if (
-        lower_wick >= cfg["min_wick_to_body"] * max(body, 1e-9)
-        and lower_wick >= cfg["min_wick_to_range"] * rng
-        and is_bullish(curr_c)
-        and curr_c["close"] > max(prev_c["open"], prev_c["close"])
-    ):
-        return ("P1_BULL", "Bullish Rejection Shift")
-
-    # Bearish rejection (long upper wick) + red confirmation close
-    if (
-        upper_wick >= cfg["min_wick_to_body"] * max(body, 1e-9)
-        and upper_wick >= cfg["min_wick_to_range"] * rng
-        and is_bearish(curr_c)
-        and curr_c["close"] < min(prev_c["open"], prev_c["close"])
-    ):
-        return ("P1_BEAR", "Bearish Rejection Shift")
-
+    opposite_candle = candles[prev_idx]
+    level = boundary(opposite_candle["open"], opposite_candle["close"])
+    previous_close = candles[-2]["close"]
+    if direction == "BULL":
+        broke_body = curr_c["close"] > level
+        already_broke = previous_close > level
+    else:
+        broke_body = curr_c["close"] < level
+        already_broke = previous_close < level
+    if broke_body and not already_broke:
+        return (f"P1_{direction}", label)
     return None
 
 
@@ -185,7 +186,7 @@ def main():
             signals = []
 
             if config["pattern1"]["enabled"]:
-                p1 = check_pattern_1(candles, config["pattern1"])
+                p1 = check_pattern_1(candles)
                 if p1:
                     signals.append(p1)
 
