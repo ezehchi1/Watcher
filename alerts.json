@@ -1,5 +1,20 @@
 [
   {
+    "symbol": "ADAUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "AUDUSD"
+  },
+  {
+    "symbol": "GBPJPY"
+  },
+  {
     "symbol": "AAVEUSD"
   },
   {
@@ -280,21 +295,6 @@
   },
   {
     "symbol": "USDCHF"
-  },
-  {
-    "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "AUDCAD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "PEPEUSD"
-  },
-  {
-    "symbol": "GBPUSD"
   },
   {
     "symbol": "GBPAUD"
