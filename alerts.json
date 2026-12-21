@@ -1,5 +1,41 @@
 [
   {
+    "symbol": "PEPEUSD"
+  },
+  {
+    "symbol": "HBARUSD"
+  },
+  {
+    "symbol": "XLMUSD"
+  },
+  {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "LINKUSD"
+  },
+  {
+    "symbol": "DOGEUSD"
+  },
+  {
+    "symbol": "US100"
+  },
+  {
+    "symbol": "USDJPY"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
+    "symbol": "CADJPY"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "AUDJPY"
+  },
+  {
     "symbol": "SUIUSD"
   },
   {
@@ -262,32 +298,5 @@
   },
   {
     "symbol": "TONUSD"
-  },
-  {
-    "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "ADAUSD"
-  },
-  {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "EURAUD"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "XRPUSD"
   }
 ]
