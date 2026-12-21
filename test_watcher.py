@@ -189,8 +189,8 @@ class WatcherTests(unittest.TestCase):
                 send_push.call_args_list[1].kwargs,
                 {
                     "topic": "test-topic",
-                    "title": "ETHUSD",
-                    "message": "ETHUSD",
+                    "title": "ETHUSD BULL",
+                    "message": "ETHUSD BULL",
                     "priority": "low",
                 },
             )

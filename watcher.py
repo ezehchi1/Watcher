@@ -276,8 +276,14 @@ def main():
             entry = {"symbol": symbol}
             new_alerts.append(entry)
             logs.insert(0, entry)
+            direction = "BULL" if "BULL" in signals[0][0] else "BEAR"
             send_push(topic=topic, title="Got it", message="Got it", priority="high")
-            send_push(topic=topic, title=symbol, message=symbol, priority="low")
+            send_push(
+                topic=topic,
+                title=f"{symbol} {direction}",
+                message=f"{symbol} {direction}",
+                priority="low",
+            )
 
         state[key] = candle_id
 
