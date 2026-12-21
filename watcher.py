@@ -2,15 +2,74 @@ import json
 import os
 import urllib.request
 from datetime import datetime, timezone
+from urllib.parse import quote as url_quote
 
 CONFIG_PATH = "config.json"
 STATE_PATH = "state.json"
 LOG_PATH = "alerts.json"
 MAX_LOGS = 100
+TIMEFRAME = "5m"
+
+BINANCE_SYMBOLS = {
+    "BTCUSD": "BTCUSDT",
+    "ETHUSD": "ETHUSDT",
+    "XRPUSD": "XRPUSDT",
+    "BNBUSD": "BNBUSDT",
+    "SOLUSD": "SOLUSDT",
+    "ADAUSD": "ADAUSDT",
+    "DOGEUSD": "DOGEUSDT",
+    "TRXUSD": "TRXUSDT",
+    "TONUSD": "TONUSDT",
+    "LINKUSD": "LINKUSDT",
+    "BCHUSD": "BCHUSDT",
+    "LTCUSD": "LTCUSDT",
+    "AVAXUSD": "AVAXUSDT",
+    "DOTUSD": "DOTUSDT",
+    "SUIUSD": "SUIUSDT",
+    "XLMUSD": "XLMUSDT",
+    "SHIBUSD": "SHIBUSDT",
+    "HBARUSD": "HBARUSDT",
+    "AAVEUSD": "AAVEUSDT",
+    "UNIUSD": "UNIUSDT",
+    "PEPEUSD": "PEPEUSDT",
+}
+
+YAHOO_SYMBOLS = {
+    "AUDJPY": "AUDJPY=X",
+    "CADJPY": "CADJPY=X",
+    "USDCAD": "USDCAD=X",
+    "AUDCAD": "AUDCAD=X",
+    "EURAUD": "EURAUD=X",
+    "XAGUSD": "XAGUSD=X",
+    "GBPAUD": "GBPAUD=X",
+    "USDCHF": "USDCHF=X",
+    "EURCAD": "EURCAD=X",
+    "EURJPY": "EURJPY=X",
+    "XAUUSD": "XAUUSD=X",
+    "EURUSD": "EURUSD=X",
+    "GBPUSD": "GBPUSD=X",
+    "USDJPY": "USDJPY=X",
+    "US100": "^NDX",
+    "AUDUSD": "AUDUSD=X",
+    "GBPJPY": "GBPJPY=X",
+}
 
 
-def fetch_klines(symbol: str, interval: str, limit: int = 40):
-    url = f"https://data-api.binance.vision/api/v3/klines?symbol={symbol}&interval={interval}&limit={limit}"
+def fetch_klines(symbol: str, interval: str = TIMEFRAME, limit: int = 40):
+    if interval != TIMEFRAME:
+        raise ValueError(f"Only {TIMEFRAME} candles are supported")
+    if symbol in BINANCE_SYMBOLS:
+        return fetch_binance_klines(BINANCE_SYMBOLS[symbol], limit)
+    if symbol in YAHOO_SYMBOLS:
+        return fetch_yahoo_klines(YAHOO_SYMBOLS[symbol], limit)
+    raise ValueError(f"Unsupported watchlist symbol: {symbol}")
+
+
+def fetch_binance_klines(market_symbol: str, limit: int):
+    url = (
+        "https://data-api.binance.vision/api/v3/klines"
+        f"?symbol={market_symbol}&interval={TIMEFRAME}&limit={limit}"
+    )
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=15) as resp:
         raw = json.loads(resp.read().decode())
@@ -29,23 +88,42 @@ def fetch_klines(symbol: str, interval: str, limit: int = 40):
     ]
 
 
-def get_structure_trend(candles, lookback: int = 10) -> str:
-    """Pure HH/HL vs LH/LL structure using split halves of lookback window."""
-    if len(candles) < lookback * 2:
-        return "NEUTRAL"
-    prev_win = candles[-(lookback * 2) : -lookback]
-    curr_win = candles[-lookback:]
+def fetch_yahoo_klines(market_symbol: str, limit: int):
+    encoded_symbol = url_quote(market_symbol, safe="=")
+    url = (
+        f"https://query1.finance.yahoo.com/v8/finance/chart/{encoded_symbol}"
+        f"?range=5d&interval={TIMEFRAME}"
+    )
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        payload = json.loads(resp.read().decode())
 
-    prev_high = max(c["high"] for c in prev_win)
-    prev_low = min(c["low"] for c in prev_win)
-    curr_high = max(c["high"] for c in curr_win)
-    curr_low = min(c["low"] for c in curr_win)
+    chart = payload["chart"]
+    if chart.get("error"):
+        raise ValueError(f"Yahoo Finance error: {chart['error']}")
+    result = chart["result"]
+    if not result:
+        raise ValueError(f"No Yahoo Finance data returned for {market_symbol}")
 
-    if curr_high > prev_high and curr_low > prev_low:
-        return "UPTREND"
-    if curr_high < prev_high and curr_low < prev_low:
-        return "DOWNTREND"
-    return "NEUTRAL"
+    timestamps = result[0]["timestamp"]
+    quote = result[0]["indicators"]["quote"][0]
+    now = int(datetime.now(timezone.utc).timestamp())
+    candles = []
+    for idx, timestamp in enumerate(timestamps):
+        if timestamp + 300 > now:
+            continue
+        values = (quote["open"][idx], quote["high"][idx], quote["low"][idx], quote["close"][idx])
+        if any(value is None for value in values):
+            continue
+        candles.append({
+            "open_time": timestamp * 1000,
+            "close_time": (timestamp + 300) * 1000,
+            "open": float(values[0]),
+            "high": float(values[1]),
+            "low": float(values[2]),
+            "close": float(values[3]),
+        })
+    return candles[-limit:]
 
 
 def is_bullish(c) -> bool:
@@ -162,67 +240,45 @@ def main():
     state = load_json(STATE_PATH, {})
     logs = load_json(LOG_PATH, [])
 
-    timeframes = config["timeframes"] if config.get("enable_multi_tf") else [config["timeframes"][0]]
-    lookback = config.get("structure_lookback", 10)
     topic = config["ntfy_topic"]
 
     new_alerts = []
 
     for symbol in config["watchlist"]:
-        for tf in timeframes:
-            key = f"{symbol}_{tf}"
-            try:
-                candles = fetch_klines(symbol, tf, limit=max(40, lookback * 2 + 10))
-            except Exception as e:
-                print(f"Error fetching {key}: {e}")
-                continue
+        key = f"{symbol}_{TIMEFRAME}"
+        try:
+            candles = fetch_klines(symbol, limit=40)
+        except Exception as e:
+            print(f"Error fetching {key}: {e}")
+            continue
+        if not candles:
+            print(f"Error fetching {key}: no closed candles returned")
+            continue
 
-            last_closed = candles[-1]
-            candle_id = str(last_closed["open_time"])
-            if state.get(key) == candle_id:
-                continue  # Already evaluated this closed candle
+        last_closed = candles[-1]
+        candle_id = str(last_closed["open_time"])
+        if state.get(key) == candle_id:
+            continue  # Already evaluated this closed candle
 
-            trend = get_structure_trend(candles[:-1], lookback)
-            signals = []
+        signals = []
 
-            if config["pattern1"]["enabled"]:
-                p1 = check_pattern_1(candles)
-                if p1:
-                    signals.append(p1)
+        if config["pattern1"]["enabled"]:
+            p1 = check_pattern_1(candles)
+            if p1:
+                signals.append(p1)
 
-            if config["pattern2"]["enabled"]:
-                p2 = check_pattern_2(candles, config["pattern2"])
-                if p2:
-                    signals.append(p2)
+        if config["pattern2"]["enabled"]:
+            p2 = check_pattern_2(candles, config["pattern2"])
+            if p2:
+                signals.append(p2)
 
-            if signals:
-                ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-                for code, label in signals:
-                    context_type = (
-                        "Reversal"
-                        if (trend == "UPTREND" and "BEAR" in code) or (trend == "DOWNTREND" and "BULL" in code)
-                        else "Continuation"
-                    )
-                    # Neutral notification text without chart clutter
-                    entry = {
-                        "id": f"{candle_id}_{tf}_{code}",
-                        "timestamp": ts,
-                        "timeframe": tf,
-                        "pattern": label,
-                        "direction": "BULL" if "BULL" in code else "BEAR",
-                        "context": context_type,
-                        "structure": trend,
-                        "close": round(last_closed["close"], 4),
-                    }
-                    new_alerts.append(entry)
-                    logs.insert(0, entry)
-                    send_push(
-                        topic=topic,
-                        title=f"Signal Triggered ({tf})",
-                        message=f"{label} • {context_type} • Close: {entry['close']}",
-                    )
+        if signals:
+            entry = {"symbol": symbol}
+            new_alerts.append(entry)
+            logs.insert(0, entry)
+            send_push(topic=topic, title=symbol, message=symbol)
 
-            state[key] = candle_id
+        state[key] = candle_id
 
     if new_alerts:
         logs = logs[:MAX_LOGS]

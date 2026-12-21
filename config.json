@@ -1,8 +1,12 @@
 {
-  "watchlist": ["ETHUSDT", "XRPUSDT"],
-  "timeframes": ["5m", "15m"],
-  "enable_multi_tf": true,
-  "structure_lookback": 10,
+  "watchlist": [
+    "AUDJPY", "ETHUSD", "CADJPY", "USDCAD", "AUDCAD", "EURAUD", "XAGUSD",
+    "GBPAUD", "USDCHF", "EURCAD", "EURJPY", "XAUUSD", "BTCUSD", "EURUSD",
+    "GBPUSD", "USDJPY", "US100", "AUDUSD", "GBPJPY", "XRPUSD", "BNBUSD",
+    "SOLUSD", "ADAUSD", "DOGEUSD", "TRXUSD", "TONUSD", "LINKUSD", "BCHUSD",
+    "LTCUSD", "AVAXUSD", "DOTUSD", "SUIUSD", "XLMUSD", "SHIBUSD", "HBARUSD",
+    "AAVEUSD", "UNIUSD", "PEPEUSD"
+  ],
   "pattern1": {
     "enabled": true
   },

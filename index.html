@@ -60,20 +60,15 @@
   <div id="view-settings" class="hidden">
     <div class="card">
       <div class="toggle">
-        <span>Multi-Timeframe Alerts</span>
-        <input type="checkbox" id="cfg-multi-tf" />
+        <span>Timeframe</span>
+        <strong>5m (fixed)</strong>
       </div>
-      <label>Active Timeframes (comma-separated)</label>
-      <input type="text" id="cfg-tfs" placeholder="5m, 15m, 1h" />
 
-      <label>Watchlist Slots (comma-separated)</label>
-      <input type="text" id="cfg-watchlist" placeholder="Slot 1, Slot 2" />
-
-      <label>Structure Lookback (candles)</label>
-      <input type="number" id="cfg-lookback" min="5" max="50" />
+      <label>Watched Pairs (comma-separated)</label>
+      <input type="text" id="cfg-watchlist" placeholder="BTCUSD, TONUSD" />
 
       <div class="toggle">
-        <span>Enable Pattern 1 (Rejection)</span>
+        <span>Enable Pattern 1 (Body Break)</span>
         <input type="checkbox" id="cfg-p1" />
       </div>
       <div class="toggle">
@@ -105,12 +100,8 @@
           return;
         }
         listEl.innerHTML = alerts.map(a => `
-          <div class="card ${a.direction}">
-            <div class="row">
-              <strong>${a.pattern}</strong>
-              <span class="badge">${a.timeframe} • ${a.context}</span>
-            </div>
-            <div class="meta">${a.timestamp} • Structure: ${a.structure}</div>
+          <div class="card">
+            <strong>${a.symbol}</strong>
           </div>
         `).join('');
       } catch {
@@ -122,10 +113,7 @@
       try {
         const res = await fetch('config.json?t=' + Date.now());
         const cfg = await res.json();
-        document.getElementById('cfg-multi-tf').checked = !!cfg.enable_multi_tf;
-        document.getElementById('cfg-tfs').value = (cfg.timeframes || []).join(', ');
         document.getElementById('cfg-watchlist').value = (cfg.watchlist || []).join(', ');
-        document.getElementById('cfg-lookback').value = cfg.structure_lookback || 10;
         document.getElementById('cfg-p1').checked = cfg.pattern1?.enabled !== false;
         document.getElementById('cfg-p2').checked = cfg.pattern2?.enabled !== false;
         window._cfg = cfg;
@@ -136,10 +124,7 @@
       const base = window._cfg || {};
       const updated = {
         ...base,
-        enable_multi_tf: document.getElementById('cfg-multi-tf').checked,
-        timeframes: document.getElementById('cfg-tfs').value.split(',').map(s => s.trim()).filter(Boolean),
         watchlist: document.getElementById('cfg-watchlist').value.split(',').map(s => s.trim().toUpperCase()).filter(Boolean),
-        structure_lookback: parseInt(document.getElementById('cfg-lookback').value, 10) || 10,
         pattern1: { ...(base.pattern1 || {}), enabled: document.getElementById('cfg-p1').checked },
         pattern2: { ...(base.pattern2 || {}), enabled: document.getElementById('cfg-p2').checked }
       };

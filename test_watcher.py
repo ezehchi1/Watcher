@@ -30,25 +30,69 @@ class WatcherTests(unittest.TestCase):
         response.__exit__ = lambda *args: None
 
         with patch("watcher.urllib.request.urlopen", return_value=response) as urlopen:
-            result = watcher.fetch_klines("ETHUSDT", "5m", 2)
+            result = watcher.fetch_klines("ETHUSD", limit=2)
 
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["close"], 11.0)
         request = urlopen.call_args.args[0]
         self.assertIn("data-api.binance.vision", request.full_url)
+        self.assertIn("symbol=ETHUSDT", request.full_url)
 
-    def test_structure_trend_detects_up_and_down(self):
-        up = [
-            candle(i, 10, 11, 9, 10.5)
-            for i in range(10)
-        ] + [
-            candle(i + 10, 11, 13, 10, 12)
-            for i in range(10)
-        ]
-        down = list(reversed(up))
+    def test_fetch_yahoo_klines_maps_pair_and_excludes_forming_candle(self):
+        now = int(watcher.datetime.now(watcher.timezone.utc).timestamp())
+        last_candle = now - now % 300
+        payload = {
+            "chart": {
+                "result": [{
+                    "timestamp": [last_candle - 600, last_candle - 300, last_candle],
+                    "indicators": {
+                        "quote": [{
+                            "open": [1.0, 2.0, 3.0],
+                            "high": [1.5, 2.5, 3.5],
+                            "low": [0.5, 1.5, 2.5],
+                            "close": [1.2, 2.2, 3.2],
+                        }]
+                    },
+                }],
+                "error": None,
+            }
+        }
+        response = unittest.mock.Mock()
+        response.read.return_value = json.dumps(payload).encode()
+        response.__enter__ = lambda self: self
+        response.__exit__ = lambda *args: None
 
-        self.assertEqual(watcher.get_structure_trend(up, 10), "UPTREND")
-        self.assertEqual(watcher.get_structure_trend(down, 10), "DOWNTREND")
+        with patch("watcher.urllib.request.urlopen", return_value=response) as urlopen:
+            result = watcher.fetch_klines("AUDJPY", limit=2)
+
+        self.assertEqual(len(result), 2)
+        self.assertEqual(result[-1]["close"], 2.2)
+        self.assertEqual(result[-1]["open_time"], (last_candle - 300) * 1000)
+        request = urlopen.call_args.args[0]
+        self.assertIn("query1.finance.yahoo.com", request.full_url)
+        self.assertIn("AUDJPY=X", request.full_url)
+        self.assertIn("interval=5m", request.full_url)
+
+    def test_only_five_minute_candles_are_supported(self):
+        with self.assertRaisesRegex(ValueError, "Only 5m candles"):
+            watcher.fetch_klines("ETHUSD", interval="15m")
+
+    def test_config_uses_only_supported_symbols_and_includes_image_pairs(self):
+        config = watcher.load_json(watcher.CONFIG_PATH, {})
+        expected_image_symbols = {
+            "AUDJPY", "ETHUSD", "CADJPY", "USDCAD", "AUDCAD", "EURAUD",
+            "XAGUSD", "GBPAUD", "USDCHF", "EURCAD", "EURJPY", "XAUUSD",
+            "BTCUSD", "EURUSD", "GBPUSD", "USDJPY", "US100", "AUDUSD", "GBPJPY",
+        }
+
+        self.assertNotIn("timeframes", config)
+        self.assertEqual(len(config["watchlist"]), len(set(config["watchlist"])))
+        self.assertTrue(expected_image_symbols.issubset(config["watchlist"]))
+        self.assertTrue(
+            set(config["watchlist"]).issubset(
+                set(watcher.BINANCE_SYMBOLS) | set(watcher.YAHOO_SYMBOLS)
+            )
+        )
 
     def test_pattern_1_detects_body_breaks_without_using_wicks(self):
         bullish = [candle(1, 12, 30, 1, 10), candle(2, 10, 14, 9, 13)]
@@ -90,12 +134,9 @@ class WatcherTests(unittest.TestCase):
 
     def test_main_logs_alert_sends_push_and_persists_state(self):
         config = {
-            "watchlist": ["ETHUSDT"],
-            "timeframes": ["5m"],
-            "enable_multi_tf": False,
-            "structure_lookback": 10,
+            "watchlist": ["ETHUSD"],
             "pattern1": {"enabled": True},
-            "pattern2": {"enabled": False, "min_pullback_candles": 1, "max_pullback_candles": 4},
+            "pattern2": {"enabled": True, "min_pullback_candles": 1, "max_pullback_candles": 4},
             "ntfy_topic": "test-topic",
         }
         candles = [
@@ -129,10 +170,14 @@ class WatcherTests(unittest.TestCase):
 
                 watcher.main()
 
-            self.assertEqual(state["ETHUSDT_5m"], "20")
+            self.assertEqual(state["ETHUSD_5m"], "20")
             self.assertEqual(len(logs), 1)
-            self.assertEqual(logs[0]["direction"], "BULL")
-            send_push.assert_called_once()
+            self.assertEqual(logs[0], {"symbol": "ETHUSD"})
+            send_push.assert_called_once_with(
+                topic="test-topic",
+                title="ETHUSD",
+                message="ETHUSD",
+            )
 
 
 if __name__ == "__main__":
