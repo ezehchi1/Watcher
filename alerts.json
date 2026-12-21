@@ -1,5 +1,23 @@
 [
   {
+    "symbol": "SOLUSD"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
+    "symbol": "AUDJPY"
+  },
+  {
     "symbol": "UNIUSD"
   },
   {
@@ -280,23 +298,5 @@
   },
   {
     "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "BNBUSD"
-  },
-  {
-    "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "AUDUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "USDCAD"
   }
 ]
