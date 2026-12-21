@@ -191,7 +191,7 @@ class WatcherTests(unittest.TestCase):
                 {
                     "topic": "test-topic",
                     "title": "ETHUSD BULL",
-                    "message": "ETHUSD BULL\nSetup completed: 1970-01-01 00:01:00 UTC",
+                    "message": "ETHUSD BULL\nSetup completed: 1970-01-01 01:01:00 WAT",
                     "priority": "low",
                 },
             )

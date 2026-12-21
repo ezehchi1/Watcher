@@ -1,7 +1,7 @@
 import json
 import os
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import quote as url_quote
 
 CONFIG_PATH = "config.json"
@@ -279,8 +279,8 @@ def main():
             direction = "BULL" if "BULL" in signals[0][0] else "BEAR"
             setup_completed = datetime.fromtimestamp(
                 last_closed["close_time"] / 1000,
-                tz=timezone.utc,
-            ).strftime("%Y-%m-%d %H:%M:%S UTC")
+                tz=timezone(timedelta(hours=1)),
+            ).strftime("%Y-%m-%d %H:%M:%S WAT")
             send_push(topic=topic, title="Got it", message="Got it", priority="high")
             send_push(
                 topic=topic,
