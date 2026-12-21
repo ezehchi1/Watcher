@@ -1,5 +1,23 @@
 [
   {
+    "symbol": "PEPEUSD"
+  },
+  {
+    "symbol": "GBPUSD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
+    "symbol": "USDCAD"
+  },
+  {
+    "symbol": "CADJPY"
+  },
+  {
     "symbol": "UNIUSD"
   },
   {
