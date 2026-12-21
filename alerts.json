@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "AUDJPY"
+  },
+  {
+    "symbol": "CADJPY"
+  },
+  {
+    "symbol": "US100"
+  },
+  {
     "symbol": "AAVEUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "USDCHF"
-  },
-  {
-    "symbol": "EURAUD"
-  },
-  {
-    "symbol": "USDCAD"
-  },
-  {
-    "symbol": "AUDJPY"
   }
 ]
