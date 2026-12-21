@@ -1,7 +1,37 @@
 # Watcher
 
-Checks closed 5-minute candles for the configured pairs every five minutes.
+Checks closed 5-minute candles for the configured pairs. GitHub Actions scans
+on its five-minute schedule; `python watcher.py --loop` runs continuously and
+checks once per minute.
 Forex, metals, and US100 data come from Yahoo Finance; crypto markets are
 queried from Binance's USDT markets and displayed with USD pair names. US100
 uses Yahoo's Nasdaq-100 index symbol as its market-data proxy. Push
 notifications and dashboard entries contain only the pair name.
+
+## Always-on Linux server
+
+The `deploy/watcher.service` unit expects the repository at `/opt/watcher` and
+a Linux service account named `watcher`. Install the repository and service
+unit:
+
+```sh
+sudo useradd --system --user-group --create-home --home-dir /opt/watcher --shell /usr/sbin/nologin watcher
+sudo git clone https://github.com/ezehchi1/Watcher.git /opt/watcher
+sudo chown -R watcher:watcher /opt/watcher
+sudo cp /opt/watcher/deploy/watcher.service /etc/systemd/system/watcher.service
+sudo systemctl daemon-reload
+```
+
+Keep the GitHub schedule active while preparing the server. Once ready, disable
+the `schedule` trigger in `.github/workflows/watch.yml` and push that change.
+After any in-progress Actions run finishes, start the service:
+
+```sh
+sudo systemctl enable --now watcher
+sudo systemctl status watcher
+sudo journalctl -u watcher -f
+```
+
+The service checks once per minute for newly closed 5-minute candles. It keeps
+its state and alert log on the server; syncing those files back to GitHub Pages
+requires separately configured Git write access.

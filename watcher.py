@@ -1,5 +1,7 @@
+import argparse
 import json
 import os
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote as url_quote
@@ -9,6 +11,7 @@ STATE_PATH = "state.json"
 LOG_PATH = "alerts.json"
 MAX_LOGS = 100
 TIMEFRAME = "5m"
+POLL_INTERVAL_SECONDS = 60
 
 BINANCE_SYMBOLS = {
     "BTCUSD": "BTCUSDT",
@@ -297,5 +300,31 @@ def main():
     save_json(STATE_PATH, state)
 
 
+def run_forever():
+    next_run = time.monotonic()
+    while True:
+        try:
+            main()
+        except Exception as e:
+            print(f"Watcher scan failed: {e}", flush=True)
+
+        next_run += POLL_INTERVAL_SECONDS
+        delay = next_run - time.monotonic()
+        if delay > 0:
+            time.sleep(delay)
+        else:
+            next_run = time.monotonic()
+
+
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--loop",
+        action="store_true",
+        help="poll continuously every minute instead of running one scan",
+    )
+    args = parser.parse_args()
+    if args.loop:
+        run_forever()
+    else:
+        main()
