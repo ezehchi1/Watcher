@@ -1,6 +1,7 @@
 import json
 import os
 import tempfile
+import threading
 import unittest
 from unittest.mock import mock_open, patch
 
@@ -207,6 +208,41 @@ class WatcherTests(unittest.TestCase):
                     "priority": "low",
                 },
             )
+
+    def test_main_fetches_pairs_concurrently(self):
+        config = {
+            "watchlist": ["ETHUSD", "XRPUSD"],
+            "pattern1": {"enabled": False},
+            "pattern2": {"enabled": False},
+            "ntfy_topic": "test-topic",
+        }
+        barrier = threading.Barrier(2)
+
+        def fetch(_symbol, limit):
+            self.assertEqual(limit, 40)
+            barrier.wait(timeout=2)
+            return [candle(100, 10, 10, 10, 10)]
+
+        with tempfile.TemporaryDirectory() as directory:
+            config_path = os.path.join(directory, "config.json")
+            state_path = os.path.join(directory, "state.json")
+            log_path = os.path.join(directory, "alerts.json")
+            for path, data in ((config_path, config), (state_path, {}), (log_path, [])):
+                with open(path, "w") as file:
+                    json.dump(data, file)
+
+            with (
+                patch.object(watcher, "CONFIG_PATH", config_path),
+                patch.object(watcher, "STATE_PATH", state_path),
+                patch.object(watcher, "LOG_PATH", log_path),
+                patch.object(watcher, "fetch_klines", side_effect=fetch),
+            ):
+                watcher.main()
+
+            with open(state_path) as file:
+                state = json.load(file)
+
+        self.assertEqual(state, {"ETHUSD_5m": "100", "XRPUSD_5m": "100"})
 
 
 if __name__ == "__main__":

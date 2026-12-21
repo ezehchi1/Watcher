@@ -1,4 +1,5 @@
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
 import time
@@ -247,52 +248,59 @@ def main():
 
     new_alerts = []
 
-    for symbol in config["watchlist"]:
-        key = f"{symbol}_{TIMEFRAME}"
-        try:
-            candles = fetch_klines(symbol, limit=40)
-        except Exception as e:
-            print(f"Error fetching {key}: {e}")
-            continue
-        if not candles:
-            print(f"Error fetching {key}: no closed candles returned")
-            continue
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        futures = {
+            executor.submit(fetch_klines, symbol, limit=40): symbol
+            for symbol in config["watchlist"]
+        }
 
-        last_closed = candles[-1]
-        candle_id = str(last_closed["open_time"])
-        if state.get(key) == candle_id:
-            continue  # Already evaluated this closed candle
+        for future in as_completed(futures):
+            symbol = futures[future]
+            key = f"{symbol}_{TIMEFRAME}"
+            try:
+                candles = future.result()
+            except Exception as e:
+                print(f"Error fetching {key}: {e}")
+                continue
+            if not candles:
+                print(f"Error fetching {key}: no closed candles returned")
+                continue
 
-        signals = []
+            last_closed = candles[-1]
+            candle_id = str(last_closed["open_time"])
+            if state.get(key) == candle_id:
+                continue  # Already evaluated this closed candle
 
-        if config["pattern1"]["enabled"]:
-            p1 = check_pattern_1(candles)
-            if p1:
-                signals.append(p1)
+            signals = []
 
-        if config["pattern2"]["enabled"]:
-            p2 = check_pattern_2(candles, config["pattern2"])
-            if p2:
-                signals.append(p2)
+            if config["pattern1"]["enabled"]:
+                p1 = check_pattern_1(candles)
+                if p1:
+                    signals.append(p1)
 
-        if signals:
-            entry = {"symbol": symbol}
-            new_alerts.append(entry)
-            logs.insert(0, entry)
-            direction = "BULL" if "BULL" in signals[0][0] else "BEAR"
-            setup_completed = datetime.fromtimestamp(
-                last_closed["close_time"] / 1000,
-                tz=timezone(timedelta(hours=1)),
-            ).strftime("%Y-%m-%d %H:%M:%S WAT")
-            send_push(topic=topic, title="Got it", message="Got it", priority="high")
-            send_push(
-                topic=topic,
-                title=f"{symbol} {direction}",
-                message=f"{symbol} {direction}\nSetup completed: {setup_completed}",
-                priority="low",
-            )
+            if config["pattern2"]["enabled"]:
+                p2 = check_pattern_2(candles, config["pattern2"])
+                if p2:
+                    signals.append(p2)
 
-        state[key] = candle_id
+            if signals:
+                entry = {"symbol": symbol}
+                new_alerts.append(entry)
+                logs.insert(0, entry)
+                direction = "BULL" if "BULL" in signals[0][0] else "BEAR"
+                setup_completed = datetime.fromtimestamp(
+                    last_closed["close_time"] / 1000,
+                    tz=timezone(timedelta(hours=1)),
+                ).strftime("%Y-%m-%d %H:%M:%S WAT")
+                send_push(topic=topic, title="Got it", message="Got it", priority="high")
+                send_push(
+                    topic=topic,
+                    title=f"{symbol} {direction}",
+                    message=f"{symbol} {direction}\nSetup completed: {setup_completed}",
+                    priority="low",
+                )
+
+            state[key] = candle_id
 
     if new_alerts:
         logs = logs[:MAX_LOGS]

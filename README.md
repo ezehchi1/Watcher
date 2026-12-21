@@ -6,7 +6,9 @@ checks at five-minute boundaries, shortly after each candle closes.
 Forex, metals, and US100 data come from Yahoo Finance; crypto markets are
 queried from Binance's USDT markets and displayed with USD pair names. US100
 uses Yahoo's Nasdaq-100 index symbol as its market-data proxy. Push
-notifications and dashboard entries contain only the pair name.
+notifications and dashboard entries contain only the pair name. Pairs are
+fetched concurrently, and each matching signal is sent as soon as its data
+returns rather than waiting for the full watchlist scan.
 
 ## Always-on Linux server
 
