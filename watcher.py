@@ -248,7 +248,7 @@ def main():
 
     new_alerts = []
 
-    with ThreadPoolExecutor(max_workers=8) as executor:
+    with ThreadPoolExecutor(max_workers=20) as executor:
         futures = {
             executor.submit(fetch_klines, symbol, limit=40): symbol
             for symbol in config["watchlist"]
