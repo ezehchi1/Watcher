@@ -5,9 +5,9 @@
   "structure_lookback": 10,
   "pattern1": {
     "enabled": true,
-    "max_body_ratio": 0.35,
-    "min_wick_to_body": 2.0,
-    "min_wick_to_range": 0.50
+    "max_body_ratio": 0.45,
+    "min_wick_to_body": 1.5,
+    "min_wick_to_range": 0.40
   },
   "pattern2": {
     "enabled": true,
