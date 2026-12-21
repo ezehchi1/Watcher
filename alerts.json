@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "1797850200000_5m_P2_BEAR",
+    "timestamp": "2026-12-21 10:57 UTC",
+    "timeframe": "5m",
+    "pattern": "Bearish Engulfing (1 pullback)",
+    "direction": "BEAR",
+    "context": "Continuation",
+    "structure": "DOWNTREND",
+    "close": 0.759
+  },
+  {
+    "id": "1797850200000_5m_P1_BEAR",
+    "timestamp": "2026-12-21 10:57 UTC",
+    "timeframe": "5m",
+    "pattern": "Bearish Body Break",
+    "direction": "BEAR",
+    "context": "Continuation",
+    "structure": "DOWNTREND",
+    "close": 0.759
+  }
+]
