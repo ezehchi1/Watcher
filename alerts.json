@@ -3,6 +3,18 @@
     "symbol": "LTCUSD"
   },
   {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
+    "symbol": "EURUSD"
+  },
+  {
+    "symbol": "LTCUSD"
+  },
+  {
     "symbol": "CADJPY"
   },
   {
@@ -286,17 +298,5 @@
   },
   {
     "symbol": "HBARUSD"
-  },
-  {
-    "symbol": "SUIUSD"
-  },
-  {
-    "symbol": "DOTUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "XRPUSD"
   }
 ]
