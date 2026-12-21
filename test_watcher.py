@@ -175,10 +175,24 @@ class WatcherTests(unittest.TestCase):
             self.assertEqual(state["ETHUSD_5m"], "20")
             self.assertEqual(len(logs), 1)
             self.assertEqual(logs[0], {"symbol": "ETHUSD"})
-            send_push.assert_called_once_with(
-                topic="test-topic",
-                title="ETHUSD",
-                message="ETHUSD",
+            self.assertEqual(send_push.call_count, 2)
+            self.assertEqual(
+                send_push.call_args_list[0].kwargs,
+                {
+                    "topic": "test-topic",
+                    "title": "Got it",
+                    "message": "Got it",
+                    "priority": "high",
+                },
+            )
+            self.assertEqual(
+                send_push.call_args_list[1].kwargs,
+                {
+                    "topic": "test-topic",
+                    "title": "ETHUSD",
+                    "message": "ETHUSD",
+                    "priority": "low",
+                },
             )
 
 

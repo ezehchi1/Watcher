@@ -207,14 +207,14 @@ def check_pattern_2(candles, cfg):
     return None
 
 
-def send_push(topic: str, title: str, message: str):
+def send_push(topic: str, title: str, message: str, priority: str = "high"):
     url = f"https://ntfy.sh/{topic}"
     req = urllib.request.Request(
         url,
         data=message.encode("utf-8"),
         headers={
             "Title": title,
-            "Priority": "high",
+            "Priority": priority,
             "Tags": "bell",
         },
         method="POST",
@@ -276,7 +276,8 @@ def main():
             entry = {"symbol": symbol}
             new_alerts.append(entry)
             logs.insert(0, entry)
-            send_push(topic=topic, title=symbol, message=symbol)
+            send_push(topic=topic, title="Got it", message="Got it", priority="high")
+            send_push(topic=topic, title=symbol, message=symbol, priority="low")
 
         state[key] = candle_id
 
