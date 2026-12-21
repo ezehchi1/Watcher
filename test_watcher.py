@@ -93,6 +93,8 @@ class WatcherTests(unittest.TestCase):
                 set(watcher.BINANCE_SYMBOLS) | set(watcher.YAHOO_SYMBOLS)
             )
         )
+        self.assertEqual(watcher.YAHOO_SYMBOLS["XAGUSD"], "SI=F")
+        self.assertEqual(watcher.YAHOO_SYMBOLS["XAUUSD"], "GC=F")
 
     def test_pattern_1_detects_body_breaks_without_using_wicks(self):
         bullish = [candle(1, 12, 30, 1, 10), candle(2, 10, 14, 9, 13)]
