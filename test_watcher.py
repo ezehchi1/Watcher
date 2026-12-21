@@ -29,11 +29,13 @@ class WatcherTests(unittest.TestCase):
         response.__enter__ = lambda self: self
         response.__exit__ = lambda *args: None
 
-        with patch("watcher.urllib.request.urlopen", return_value=response):
+        with patch("watcher.urllib.request.urlopen", return_value=response) as urlopen:
             result = watcher.fetch_klines("ETHUSDT", "5m", 2)
 
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["close"], 11.0)
+        request = urlopen.call_args.args[0]
+        self.assertIn("data-api.binance.vision", request.full_url)
 
     def test_structure_trend_detects_up_and_down(self):
         up = [

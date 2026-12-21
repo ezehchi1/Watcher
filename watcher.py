@@ -10,7 +10,7 @@ MAX_LOGS = 100
 
 
 def fetch_klines(symbol: str, interval: str, limit: int = 40):
-    url = f"https://api.binance.com/api/v3/klines?symbol={symbol}&interval={interval}&limit={limit}"
+    url = f"https://data-api.binance.vision/api/v3/klines?symbol={symbol}&interval={interval}&limit={limit}"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=15) as resp:
         raw = json.loads(resp.read().decode())
