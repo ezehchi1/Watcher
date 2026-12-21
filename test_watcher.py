@@ -78,17 +78,17 @@ class WatcherTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Only 5m candles"):
             watcher.fetch_klines("ETHUSD", interval="15m")
 
-    def test_run_forever_scans_again_after_one_minute(self):
+    def test_run_forever_waits_for_next_five_minute_boundary(self):
         with (
             patch.object(watcher, "main") as main,
-            patch.object(watcher.time, "monotonic", side_effect=[100, 105]),
+            patch.object(watcher.time, "time", return_value=305),
             patch.object(watcher.time, "sleep", side_effect=KeyboardInterrupt) as sleep,
         ):
             with self.assertRaises(KeyboardInterrupt):
                 watcher.run_forever()
 
         main.assert_called_once_with()
-        sleep.assert_called_once_with(55)
+        sleep.assert_called_once_with(295)
 
     def test_config_uses_only_supported_symbols_and_includes_image_pairs(self):
         config = watcher.load_json(watcher.CONFIG_PATH, {})

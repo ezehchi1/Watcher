@@ -2,7 +2,7 @@
 
 Checks closed 5-minute candles for the configured pairs. GitHub Actions scans
 on its five-minute schedule; `python watcher.py --loop` runs continuously and
-checks once per minute.
+checks at five-minute boundaries, shortly after each candle closes.
 Forex, metals, and US100 data come from Yahoo Finance; crypto markets are
 queried from Binance's USDT markets and displayed with USD pair names. US100
 uses Yahoo's Nasdaq-100 index symbol as its market-data proxy. Push
@@ -32,6 +32,6 @@ sudo systemctl status watcher
 sudo journalctl -u watcher -f
 ```
 
-The service checks once per minute for newly closed 5-minute candles. It keeps
+The service checks once per five-minute boundary for newly closed candles. It keeps
 its state and alert log on the server; syncing those files back to GitHub Pages
 requires separately configured Git write access.

@@ -11,7 +11,7 @@ STATE_PATH = "state.json"
 LOG_PATH = "alerts.json"
 MAX_LOGS = 100
 TIMEFRAME = "5m"
-POLL_INTERVAL_SECONDS = 60
+POLL_INTERVAL_SECONDS = 5 * 60
 
 BINANCE_SYMBOLS = {
     "BTCUSD": "BTCUSDT",
@@ -301,19 +301,14 @@ def main():
 
 
 def run_forever():
-    next_run = time.monotonic()
     while True:
         try:
             main()
         except Exception as e:
             print(f"Watcher scan failed: {e}", flush=True)
 
-        next_run += POLL_INTERVAL_SECONDS
-        delay = next_run - time.monotonic()
-        if delay > 0:
-            time.sleep(delay)
-        else:
-            next_run = time.monotonic()
+        delay = POLL_INTERVAL_SECONDS - (time.time() % POLL_INTERVAL_SECONDS)
+        time.sleep(delay)
 
 
 if __name__ == "__main__":
