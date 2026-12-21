@@ -1,5 +1,26 @@
 [
   {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "HBARUSD"
+  },
+  {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "DOTUSD"
+  },
+  {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
     "symbol": "PEPEUSD"
   },
   {
@@ -277,26 +298,5 @@
   },
   {
     "symbol": "USDCAD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "SHIBUSD"
-  },
-  {
-    "symbol": "XLMUSD"
-  },
-  {
-    "symbol": "DOTUSD"
-  },
-  {
-    "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "TONUSD"
   }
 ]
