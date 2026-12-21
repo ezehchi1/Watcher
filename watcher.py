@@ -78,7 +78,7 @@ def fetch_binance_klines(market_symbol: str, limit: int):
     return [
         {
             "open_time": c[0],
-            "close_time": c[6],
+            "close_time": c[6] + 1,
             "open": float(c[1]),
             "high": float(c[2]),
             "low": float(c[3]),
@@ -277,11 +277,15 @@ def main():
             new_alerts.append(entry)
             logs.insert(0, entry)
             direction = "BULL" if "BULL" in signals[0][0] else "BEAR"
+            setup_completed = datetime.fromtimestamp(
+                last_closed["close_time"] / 1000,
+                tz=timezone.utc,
+            ).strftime("%Y-%m-%d %H:%M:%S UTC")
             send_push(topic=topic, title="Got it", message="Got it", priority="high")
             send_push(
                 topic=topic,
                 title=f"{symbol} {direction}",
-                message=f"{symbol} {direction}",
+                message=f"{symbol} {direction}\nSetup completed: {setup_completed}",
                 priority="low",
             )
 

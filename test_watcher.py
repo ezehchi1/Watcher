@@ -34,6 +34,7 @@ class WatcherTests(unittest.TestCase):
 
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["close"], 11.0)
+        self.assertEqual(result[0]["close_time"], 1061)
         request = urlopen.call_args.args[0]
         self.assertIn("data-api.binance.vision", request.full_url)
         self.assertIn("symbol=ETHUSDT", request.full_url)
@@ -190,7 +191,7 @@ class WatcherTests(unittest.TestCase):
                 {
                     "topic": "test-topic",
                     "title": "ETHUSD BULL",
-                    "message": "ETHUSD BULL",
+                    "message": "ETHUSD BULL\nSetup completed: 1970-01-01 00:01:00 UTC",
                     "priority": "low",
                 },
             )
