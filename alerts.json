@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "BCHUSD"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
     "symbol": "ADAUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "BNBUSD"
-  },
-  {
-    "symbol": "USDJPY"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "GBPAUD"
   }
 ]
