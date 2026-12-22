@@ -1,5 +1,11 @@
 [
   {
+    "symbol": "DOTUSD"
+  },
+  {
+    "symbol": "US100"
+  },
+  {
     "symbol": "LTCUSD"
   },
   {
@@ -292,11 +298,5 @@
   },
   {
     "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "USDCAD"
   }
 ]
