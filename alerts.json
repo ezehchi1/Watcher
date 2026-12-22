@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "GBPJPY"
+  },
+  {
+    "symbol": "USDJPY"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
     "symbol": "AUDUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "EURUSD"
-  },
-  {
-    "symbol": "USDCAD"
-  },
-  {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "US100"
   }
 ]
