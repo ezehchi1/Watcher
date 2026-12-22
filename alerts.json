@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "BCHUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
     "symbol": "EURAUD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "ADAUSD"
-  },
-  {
-    "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "BTCUSD"
   }
 ]
