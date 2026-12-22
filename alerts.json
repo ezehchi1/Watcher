@@ -3,6 +3,27 @@
     "symbol": "AVAXUSD"
   },
   {
+    "symbol": "BTCUSD"
+  },
+  {
+    "symbol": "DOGEUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "AAVEUSD"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "AVAXUSD"
+  },
+  {
     "symbol": "BCHUSD"
   },
   {
@@ -277,26 +298,5 @@
   },
   {
     "symbol": "USDJPY"
-  },
-  {
-    "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "SHIBUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "BCHUSD"
-  },
-  {
-    "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "DOGEUSD"
   }
 ]
