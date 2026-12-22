@@ -1,5 +1,35 @@
 [
   {
+    "symbol": "LINKUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "GBPJPY"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
+    "symbol": "GBPUSD"
+  },
+  {
+    "symbol": "USDJPY"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
     "symbol": "DOTUSD"
   },
   {
@@ -268,35 +298,5 @@
   },
   {
     "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "CADJPY"
-  },
-  {
-    "symbol": "US100"
-  },
-  {
-    "symbol": "TRXUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "GBPJPY"
   }
 ]
