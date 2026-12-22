@@ -3,6 +3,21 @@
     "symbol": "LINKUSD"
   },
   {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "GBPJPY"
+  },
+  {
+    "symbol": "US100"
+  },
+  {
+    "symbol": "LINKUSD"
+  },
+  {
     "symbol": "HBARUSD"
   },
   {
@@ -283,20 +298,5 @@
   },
   {
     "symbol": "EURAUD"
-  },
-  {
-    "symbol": "CADJPY"
-  },
-  {
-    "symbol": "EURUSD"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "EURCAD"
-  },
-  {
-    "symbol": "EURJPY"
   }
 ]
