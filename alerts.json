@@ -1,5 +1,8 @@
 [
   {
+    "symbol": "AUDJPY"
+  },
+  {
     "symbol": "UNIUSD"
   },
   {
@@ -295,8 +298,5 @@
   },
   {
     "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "GBPJPY"
   }
 ]
