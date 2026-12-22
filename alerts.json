@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "AUDUSD"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
     "symbol": "LINKUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "US100"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "ETHUSD"
   }
 ]
