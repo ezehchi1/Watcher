@@ -3,6 +3,30 @@
     "symbol": "UNIUSD"
   },
   {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "BCHUSD"
+  },
+  {
+    "symbol": "DOGEUSD"
+  },
+  {
+    "symbol": "SOLUSD"
+  },
+  {
+    "symbol": "BNBUSD"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
+    "symbol": "UNIUSD"
+  },
+  {
     "symbol": "AAVEUSD"
   },
   {
@@ -274,29 +298,5 @@
   },
   {
     "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "ADAUSD"
-  },
-  {
-    "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "USDCAD"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "EURCAD"
-  },
-  {
-    "symbol": "USDJPY"
-  },
-  {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "HBARUSD"
   }
 ]
