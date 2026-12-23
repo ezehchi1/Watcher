@@ -1,5 +1,116 @@
 [
   {
+    "symbol": "ADAUSD"
+  },
+  {
+    "symbol": "BNBUSD"
+  },
+  {
+    "symbol": "HBARUSD"
+  },
+  {
+    "symbol": "AAVEUSD"
+  },
+  {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "BCHUSD"
+  },
+  {
+    "symbol": "LINKUSD"
+  },
+  {
+    "symbol": "SOLUSD"
+  },
+  {
+    "symbol": "DOTUSD"
+  },
+  {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "XLMUSD"
+  },
+  {
+    "symbol": "DOGEUSD"
+  },
+  {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "AUDJPY"
+  },
+  {
+    "symbol": "AUDJPY"
+  },
+  {
+    "symbol": "AUDUSD"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
+    "symbol": "CADJPY"
+  },
+  {
+    "symbol": "GBPUSD"
+  },
+  {
+    "symbol": "GBPUSD"
+  },
+  {
+    "symbol": "GBPJPY"
+  },
+  {
+    "symbol": "XAUUSD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "USDCAD"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
+    "symbol": "XAGUSD"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
     "symbol": "SHIBUSD"
   },
   {
@@ -187,116 +298,5 @@
   },
   {
     "symbol": "XLMUSD"
-  },
-  {
-    "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "BCHUSD"
-  },
-  {
-    "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "ADAUSD"
-  },
-  {
-    "symbol": "ADAUSD"
-  },
-  {
-    "symbol": "ADAUSD"
-  },
-  {
-    "symbol": "BNBUSD"
-  },
-  {
-    "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "EURCAD"
-  },
-  {
-    "symbol": "AUDUSD"
-  },
-  {
-    "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "EURAUD"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "AUDCAD"
-  },
-  {
-    "symbol": "AUDCAD"
-  },
-  {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "CADJPY"
-  },
-  {
-    "symbol": "EURUSD"
-  },
-  {
-    "symbol": "USDCAD"
-  },
-  {
-    "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "XAGUSD"
-  },
-  {
-    "symbol": "XAUUSD"
-  },
-  {
-    "symbol": "AAVEUSD"
-  },
-  {
-    "symbol": "SUIUSD"
-  },
-  {
-    "symbol": "DOGEUSD"
   }
 ]
