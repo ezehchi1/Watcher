@@ -1,5 +1,6 @@
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import ExitStack
+from concurrent.futures import ProcessPoolExecutor, as_completed
 import json
 import os
 import time
@@ -280,142 +281,169 @@ def save_json(path, data):
         json.dump(data, f, indent=2)
 
 
+def process_pair(symbol, config, previous_id, pending_alerts, topic):
+    key = f"{symbol}_{TIMEFRAME}"
+    pending_ids = {alert["id"] for alert in pending_alerts}
+    for alert in pending_alerts[:]:
+        if send_signal_notifications(topic, alert):
+            pending_alerts.remove(alert)
+            pending_ids.remove(alert["id"])
+
+    try:
+        candles = fetch_klines(symbol, limit=CATCHUP_CANDLE_LIMIT)
+    except Exception as e:
+        return {
+            "symbol": symbol,
+            "error": f"Error fetching {key}: {e}",
+            "pending_alerts": pending_alerts,
+        }
+    if not candles:
+        return {
+            "symbol": symbol,
+            "error": f"Error fetching {key}: no closed candles returned",
+            "pending_alerts": pending_alerts,
+        }
+
+    last_open_time = candles[-1]["open_time"]
+    if previous_id is None:
+        first_unprocessed = len(candles) - 1
+    else:
+        try:
+            previous_open_time = int(previous_id)
+        except (TypeError, ValueError):
+            return {
+                "symbol": symbol,
+                "error": f"Invalid saved candle cursor for {key}: {previous_id!r}",
+                "pending_alerts": pending_alerts,
+            }
+
+        if previous_open_time >= last_open_time:
+            return {
+                "symbol": symbol,
+                "cursor": str(previous_id),
+                "pending_alerts": pending_alerts,
+            }
+
+        first_unprocessed = next(
+            (
+                idx
+                for idx, candle_data in enumerate(candles)
+                if candle_data["open_time"] > previous_open_time
+            ),
+            len(candles),
+        )
+        if previous_open_time < candles[0]["open_time"]:
+            print(
+                f"Catch-up history for {key} starts at "
+                f"{candles[0]['open_time']}; older candles are unavailable",
+                flush=True,
+            )
+            first_unprocessed = max(first_unprocessed, 1)
+
+    first_unprocessed = max(first_unprocessed, 1)
+    new_alerts = []
+    for candle_index in range(first_unprocessed, len(candles)):
+        last_closed = candles[candle_index]
+        signals = []
+
+        if config["pattern1"]["enabled"]:
+            p1 = check_pattern_1(candles, candle_index)
+            if p1:
+                signals.append(p1)
+
+        if config["pattern2"]["enabled"]:
+            p2 = check_pattern_2(candles, config["pattern2"], candle_index)
+            if p2:
+                signals.append(p2)
+
+        if not signals:
+            continue
+
+        new_alerts.append({"symbol": symbol})
+        direction = "BULL" if "BULL" in signals[0][0] else "BEAR"
+        setup_completed = datetime.fromtimestamp(
+            last_closed["close_time"] / 1000,
+            tz=timezone(timedelta(hours=1)),
+        ).strftime("%Y-%m-%d %H:%M:%S WAT")
+        alert = {
+            "id": f"{symbol}_{last_closed['open_time']}",
+            "symbol": symbol,
+            "direction": direction,
+            "setup_completed": setup_completed,
+            "high_sent": False,
+            "low_sent": False,
+        }
+        if alert["id"] not in pending_ids:
+            pending_alerts.append(alert)
+            pending_ids.add(alert["id"])
+            if send_signal_notifications(topic, alert):
+                pending_alerts.remove(alert)
+
+    return {
+        "symbol": symbol,
+        "cursor": str(last_open_time),
+        "new_alerts": new_alerts,
+        "pending_alerts": pending_alerts,
+    }
+
+
 def main():
     config = load_json(CONFIG_PATH, {})
     state = load_json(STATE_PATH, {})
     logs = load_json(LOG_PATH, [])
 
     topic = config["ntfy_topic"]
-    pending_alerts = state.setdefault("_pending_alerts", [])
+    pending_by_symbol = {}
+    for alert in state.get("_pending_alerts", []):
+        pending_by_symbol.setdefault(alert["symbol"], []).append(alert)
 
-    new_alerts = []
-    notification_futures = []
-    max_workers = max(1, len(config["watchlist"]))
+    with ExitStack() as executor_stack:
+        pair_executors = {
+            symbol: executor_stack.enter_context(
+                ProcessPoolExecutor(max_workers=1)
+            )
+            for symbol in config["watchlist"]
+        }
+        futures = {
+            pair_executors[symbol].submit(
+                process_pair,
+                symbol,
+                config,
+                state.get(f"{symbol}_{TIMEFRAME}"),
+                pending_by_symbol.get(symbol, []),
+                topic,
+            ): symbol
+            for symbol in config["watchlist"]
+        }
 
-    with ThreadPoolExecutor(max_workers=max_workers) as executor:
-        with ThreadPoolExecutor(max_workers=max_workers) as notification_executor:
-            def submit_notification(alert):
-                notification_futures.append(
-                    (
-                        alert,
-                        notification_executor.submit(
-                            send_signal_notifications,
-                            topic,
-                            alert,
-                        ),
-                    )
-                )
+        for future in as_completed(futures):
+            symbol = futures[future]
+            key = f"{symbol}_{TIMEFRAME}"
+            try:
+                result = future.result()
+            except Exception as e:
+                print(f"Error processing {key}: {e}", flush=True)
+                continue
 
-            pending_ids = {alert["id"] for alert in pending_alerts}
-            for pending_alert in pending_alerts:
-                submit_notification(pending_alert)
+            if result.get("error"):
+                print(result["error"], flush=True)
+            if "cursor" in result:
+                state[key] = result["cursor"]
 
-            futures = {
-                executor.submit(
-                    fetch_klines,
-                    symbol,
-                    limit=CATCHUP_CANDLE_LIMIT,
-                ): symbol
-                for symbol in config["watchlist"]
-            }
+            if result.get("new_alerts"):
+                logs = result["new_alerts"] + logs
+                logs = logs[:MAX_LOGS]
+                save_json(LOG_PATH, logs)
 
-            for future in as_completed(futures):
-                symbol = futures[future]
-                key = f"{symbol}_{TIMEFRAME}"
-                try:
-                    candles = future.result()
-                except Exception as e:
-                    print(f"Error fetching {key}: {e}")
-                    continue
-                if not candles:
-                    print(f"Error fetching {key}: no closed candles returned")
-                    continue
-
-                last_open_time = candles[-1]["open_time"]
-                previous_id = state.get(key)
-                if previous_id is None:
-                    first_unprocessed = len(candles) - 1
-                else:
-                    try:
-                        previous_open_time = int(previous_id)
-                    except (TypeError, ValueError):
-                        print(f"Invalid saved candle cursor for {key}: {previous_id!r}")
-                        continue
-
-                    if previous_open_time >= last_open_time:
-                        continue
-
-                    first_unprocessed = next(
-                        (
-                            idx
-                            for idx, candle_data in enumerate(candles)
-                            if candle_data["open_time"] > previous_open_time
-                        ),
-                        len(candles),
-                    )
-                    if previous_open_time < candles[0]["open_time"]:
-                        print(
-                            f"Catch-up history for {key} starts at "
-                            f"{candles[0]['open_time']}; older candles are unavailable",
-                            flush=True,
-                        )
-                        first_unprocessed = max(first_unprocessed, 1)
-
-                first_unprocessed = max(first_unprocessed, 1)
-                for candle_index in range(first_unprocessed, len(candles)):
-                    last_closed = candles[candle_index]
-                    signals = []
-
-                    if config["pattern1"]["enabled"]:
-                        p1 = check_pattern_1(candles, candle_index)
-                        if p1:
-                            signals.append(p1)
-
-                    if config["pattern2"]["enabled"]:
-                        p2 = check_pattern_2(candles, config["pattern2"], candle_index)
-                        if p2:
-                            signals.append(p2)
-
-                    if signals:
-                        entry = {"symbol": symbol}
-                        new_alerts.append(entry)
-                        logs.insert(0, entry)
-                        direction = "BULL" if "BULL" in signals[0][0] else "BEAR"
-                        setup_completed = datetime.fromtimestamp(
-                            last_closed["close_time"] / 1000,
-                            tz=timezone(timedelta(hours=1)),
-                        ).strftime("%Y-%m-%d %H:%M:%S WAT")
-                        alert = {
-                            "id": f"{symbol}_{last_closed['open_time']}",
-                            "symbol": symbol,
-                            "direction": direction,
-                            "setup_completed": setup_completed,
-                            "high_sent": False,
-                            "low_sent": False,
-                        }
-                        if alert["id"] not in pending_ids:
-                            pending_alerts.append(alert)
-                            pending_ids.add(alert["id"])
-                            submit_notification(alert)
-
-                state[key] = str(last_open_time)
-
-        completed_alert_ids = set()
-        for alert, notification_future in notification_futures:
-            if notification_future.result():
-                completed_alert_ids.add(alert["id"])
-        if completed_alert_ids:
-            pending_alerts[:] = [
-                alert for alert in pending_alerts
-                if alert["id"] not in completed_alert_ids
+            pending_by_symbol[symbol] = result["pending_alerts"]
+            state["_pending_alerts"] = [
+                alert
+                for symbol_alerts in pending_by_symbol.values()
+                for alert in symbol_alerts
             ]
-        if not pending_alerts:
-            state.pop("_pending_alerts", None)
-
-    if new_alerts:
-        logs = logs[:MAX_LOGS]
-        save_json(LOG_PATH, logs)
-    save_json(STATE_PATH, state)
+            if not state["_pending_alerts"]:
+                state.pop("_pending_alerts", None)
+            save_json(STATE_PATH, state)
 
 
 def run_forever():

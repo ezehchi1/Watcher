@@ -3,6 +3,7 @@ import os
 import tempfile
 import threading
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import mock_open, patch
 
 import watcher
@@ -20,6 +21,17 @@ def candle(open_time, open_, high, low, close):
 
 
 class WatcherTests(unittest.TestCase):
+    def setUp(self):
+        self.process_pool_factory = patch.object(
+            watcher,
+            "ProcessPoolExecutor",
+            side_effect=lambda max_workers: ThreadPoolExecutor(
+                max_workers=max_workers
+            ),
+        )
+        self.process_pool_mock = self.process_pool_factory.start()
+        self.addCleanup(self.process_pool_factory.stop)
+
     def test_fetch_klines_excludes_forming_candle(self):
         raw = [
             [1000, "10", "12", "9", "11", "100", 1060],
@@ -348,6 +360,14 @@ class WatcherTests(unittest.TestCase):
             )
             self.assertTrue(state["_pending_alerts"][0]["high_sent"])
             self.assertFalse(state["_pending_alerts"][0]["low_sent"])
+            self.assertEqual(self.process_pool_mock.call_count, 2)
+            self.assertEqual(
+                [
+                    call.kwargs["max_workers"]
+                    for call in self.process_pool_mock.call_args_list
+                ],
+                [1, 1],
+            )
 
     def test_pending_alert_resumes_after_partial_delivery(self):
         alert = {
