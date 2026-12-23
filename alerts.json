@@ -1,5 +1,17 @@
 [
   {
+    "symbol": "CADJPY"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
     "symbol": "AVAXUSD"
   },
   {
@@ -286,17 +298,5 @@
   },
   {
     "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "BNBUSD"
-  },
-  {
-    "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "US100"
   }
 ]
