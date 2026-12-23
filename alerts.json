@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "GBPJPY"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
+    "symbol": "USDCAD"
+  },
+  {
     "symbol": "AVAXUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "GBPAUD"
   }
 ]
