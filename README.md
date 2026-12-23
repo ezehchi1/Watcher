@@ -6,15 +6,16 @@ checks at five-minute boundaries, shortly after each candle closes.
 Forex, metals, and US100 data come from Yahoo Finance; crypto markets are
 queried from Binance's USDT markets and displayed with USD pair names. US100
 uses Yahoo's Nasdaq-100 index symbol as its market-data proxy. Push
-notifications and dashboard entries contain only the pair name. Up to 20
+notifications and dashboard entries contain only the pair name. All configured
 pairs are fetched concurrently, and each matching signal is sent as soon as
 its data returns rather than waiting for the full watchlist scan. If a scan
 was delayed, the watcher evaluates all newly closed candles still returned by
 the data source (up to 1,000 candles per pair) and sends each matching setup.
 If the saved cursor is older than the available history, it logs that older
-candles could not be recovered. Notifications are queued and delivered
-sequentially to avoid ntfy rate limits; failed sends stay pending for a later
-run, including whether the high-priority message was already delivered.
+candles could not be recovered. Notifications are dispatched concurrently
+with up to one worker per watchlist pair. Each message retries ntfy rate limits
+independently; failed sends stay pending for a later run, including whether
+the high-priority message was already delivered.
 
 GitHub Actions controls when scheduled runs are started. The workflow cannot
 reboot or force GitHub's scheduler to start a delayed run sooner.

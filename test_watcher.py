@@ -298,11 +298,15 @@ class WatcherTests(unittest.TestCase):
             {"ETHUSD BULL", "ETHUSD BEAR"},
         )
 
-    def test_main_sends_each_pair_notifications(self):
+    def test_main_sends_pair_notifications_independently(self):
         config = {
             "watchlist": ["ETHUSD", "XRPUSD"],
             "pattern1": {"enabled": True},
-            "pattern2": {"enabled": False, "min_pullback_candles": 1, "max_pullback_candles": 4},
+            "pattern2": {
+                "enabled": False,
+                "min_pullback_candles": 1,
+                "max_pullback_candles": 4,
+            },
             "ntfy_topic": "test-topic",
         }
         candles = [
@@ -311,6 +315,13 @@ class WatcherTests(unittest.TestCase):
         ]
         candles[-2] = candle(19, 10.2, 12, 8.2, 9.8)
         candles[-1] = candle(20, 10.2, 13, 10.1, 12)
+        notification_barrier = threading.Barrier(2)
+
+        def send_push(**kwargs):
+            notification_barrier.wait(timeout=2)
+            if kwargs["title"] == "ETHUSD BULL":
+                raise RuntimeError("temporary ntfy failure")
+
         with tempfile.TemporaryDirectory() as directory:
             config_path = os.path.join(directory, "config.json")
             state_path = os.path.join(directory, "state.json")
@@ -324,11 +335,19 @@ class WatcherTests(unittest.TestCase):
                 patch.object(watcher, "STATE_PATH", state_path),
                 patch.object(watcher, "LOG_PATH", log_path),
                 patch.object(watcher, "fetch_klines", return_value=candles),
-                patch.object(watcher, "send_push") as push,
+                patch.object(watcher, "send_push", side_effect=send_push) as push,
             ):
                 watcher.main()
 
-        self.assertEqual(push.call_count, 4)
+            self.assertEqual(push.call_count, 4)
+            with open(state_path) as file:
+                state = json.load(file)
+            self.assertEqual(
+                [alert["symbol"] for alert in state["_pending_alerts"]],
+                ["ETHUSD"],
+            )
+            self.assertTrue(state["_pending_alerts"][0]["high_sent"])
+            self.assertFalse(state["_pending_alerts"][0]["low_sent"])
 
     def test_pending_alert_resumes_after_partial_delivery(self):
         alert = {

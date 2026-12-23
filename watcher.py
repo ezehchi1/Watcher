@@ -290,21 +290,20 @@ def main():
 
     new_alerts = []
     notification_futures = []
-    notification_delivery_blocked = [False]
+    max_workers = max(1, len(config["watchlist"]))
 
-    with ThreadPoolExecutor(max_workers=20) as executor:
-        with ThreadPoolExecutor(max_workers=1) as notification_executor:
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        with ThreadPoolExecutor(max_workers=max_workers) as notification_executor:
             def submit_notification(alert):
-                def deliver():
-                    if notification_delivery_blocked[0]:
-                        return False
-                    delivered = send_signal_notifications(topic, alert)
-                    if not delivered:
-                        notification_delivery_blocked[0] = True
-                    return delivered
-
                 notification_futures.append(
-                    (alert, notification_executor.submit(deliver))
+                    (
+                        alert,
+                        notification_executor.submit(
+                            send_signal_notifications,
+                            topic,
+                            alert,
+                        ),
+                    )
                 )
 
             pending_ids = {alert["id"] for alert in pending_alerts}
