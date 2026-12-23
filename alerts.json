@@ -1,5 +1,23 @@
 [
   {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "AUDUSD"
+  },
+  {
+    "symbol": "GBPJPY"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
     "symbol": "UNIUSD"
   },
   {
@@ -280,23 +298,5 @@
   },
   {
     "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "SUIUSD"
-  },
-  {
-    "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "AUDCAD"
   }
 ]
