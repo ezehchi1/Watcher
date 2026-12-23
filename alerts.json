@@ -1,39 +1,15 @@
 [
   {
-    "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "SUIUSD"
-  },
-  {
-    "symbol": "SUIUSD"
-  },
-  {
-    "symbol": "SUIUSD"
-  },
-  {
-    "symbol": "SUIUSD"
-  },
-  {
     "symbol": "AVAXUSD"
   },
   {
     "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "UNIUSD"
   },
   {
     "symbol": "AAVEUSD"
@@ -42,91 +18,10 @@
     "symbol": "AAVEUSD"
   },
   {
-    "symbol": "ETHUSD"
+    "symbol": "SUIUSD"
   },
   {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "CADJPY"
-  },
-  {
-    "symbol": "CADJPY"
-  },
-  {
-    "symbol": "CADJPY"
-  },
-  {
-    "symbol": "CADJPY"
-  },
-  {
-    "symbol": "XAUUSD"
-  },
-  {
-    "symbol": "XAUUSD"
-  },
-  {
-    "symbol": "XAUUSD"
-  },
-  {
-    "symbol": "XAUUSD"
-  },
-  {
-    "symbol": "USDJPY"
-  },
-  {
-    "symbol": "USDJPY"
-  },
-  {
-    "symbol": "USDJPY"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "EURAUD"
-  },
-  {
-    "symbol": "EURAUD"
-  },
-  {
-    "symbol": "EURAUD"
+    "symbol": "SUIUSD"
   },
   {
     "symbol": "LTCUSD"
@@ -135,10 +30,13 @@
     "symbol": "LTCUSD"
   },
   {
-    "symbol": "XAGUSD"
+    "symbol": "XRPUSD"
   },
   {
-    "symbol": "XAGUSD"
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "XRPUSD"
   },
   {
     "symbol": "BTCUSD"
@@ -150,124 +48,43 @@
     "symbol": "BTCUSD"
   },
   {
-    "symbol": "GBPJPY"
+    "symbol": "LINKUSD"
   },
   {
-    "symbol": "GBPJPY"
+    "symbol": "LINKUSD"
   },
   {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "HBARUSD"
-  },
-  {
-    "symbol": "EURCAD"
-  },
-  {
-    "symbol": "EURCAD"
-  },
-  {
-    "symbol": "EURCAD"
-  },
-  {
-    "symbol": "EURCAD"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "EURJPY"
+    "symbol": "LINKUSD"
   },
   {
     "symbol": "SOLUSD"
   },
   {
     "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "AUDCAD"
-  },
-  {
-    "symbol": "AUDCAD"
-  },
-  {
-    "symbol": "USDCAD"
-  },
-  {
-    "symbol": "USDCAD"
-  },
-  {
-    "symbol": "USDCAD"
-  },
-  {
-    "symbol": "USDCAD"
-  },
-  {
-    "symbol": "EURUSD"
-  },
-  {
-    "symbol": "EURUSD"
-  },
-  {
-    "symbol": "EURUSD"
-  },
-  {
-    "symbol": "ADAUSD"
-  },
-  {
-    "symbol": "ADAUSD"
-  },
-  {
-    "symbol": "ADAUSD"
-  },
-  {
-    "symbol": "AUDUSD"
-  },
-  {
-    "symbol": "AUDUSD"
-  },
-  {
-    "symbol": "AUDUSD"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "AUDJPY"
   },
   {
     "symbol": "BCHUSD"
   },
   {
-    "symbol": "BCHUSD"
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "XLMUSD"
+  },
+  {
+    "symbol": "XLMUSD"
   },
   {
     "symbol": "BNBUSD"
@@ -276,27 +93,210 @@
     "symbol": "BNBUSD"
   },
   {
+    "symbol": "BNBUSD"
+  },
+  {
+    "symbol": "BNBUSD"
+  },
+  {
+    "symbol": "ADAUSD"
+  },
+  {
+    "symbol": "CADJPY"
+  },
+  {
+    "symbol": "CADJPY"
+  },
+  {
+    "symbol": "CADJPY"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
+    "symbol": "GBPJPY"
+  },
+  {
+    "symbol": "GBPJPY"
+  },
+  {
+    "symbol": "GBPJPY"
+  },
+  {
+    "symbol": "GBPJPY"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "XAUUSD"
+  },
+  {
+    "symbol": "XAUUSD"
+  },
+  {
+    "symbol": "XAUUSD"
+  },
+  {
+    "symbol": "USDCAD"
+  },
+  {
+    "symbol": "USDCAD"
+  },
+  {
+    "symbol": "USDCAD"
+  },
+  {
+    "symbol": "XAGUSD"
+  },
+  {
+    "symbol": "XAGUSD"
+  },
+  {
     "symbol": "GBPUSD"
   },
   {
     "symbol": "GBPUSD"
+  },
+  {
+    "symbol": "GBPUSD"
+  },
+  {
+    "symbol": "GBPUSD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "AUDUSD"
+  },
+  {
+    "symbol": "AUDJPY"
+  },
+  {
+    "symbol": "AUDJPY"
+  },
+  {
+    "symbol": "AUDJPY"
+  },
+  {
+    "symbol": "USDJPY"
+  },
+  {
+    "symbol": "USDJPY"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
+    "symbol": "EURUSD"
+  },
+  {
+    "symbol": "EURUSD"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
+    "symbol": "AUDCAD"
   },
   {
     "symbol": "PEPEUSD"
   },
   {
-    "symbol": "AAVEUSD"
+    "symbol": "DOTUSD"
   },
   {
-    "symbol": "AAVEUSD"
+    "symbol": "DOGEUSD"
   },
   {
-    "symbol": "AAVEUSD"
+    "symbol": "DOGEUSD"
+  },
+  {
+    "symbol": "DOGEUSD"
   },
   {
     "symbol": "UNIUSD"
   },
   {
     "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "AAVEUSD"
+  },
+  {
+    "symbol": "AAVEUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "LINKUSD"
   }
 ]
