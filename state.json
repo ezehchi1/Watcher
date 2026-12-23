@@ -1,49 +1,537 @@
 {
-  "ETHUSD_5m": "1798013700000",
-  "XRPUSD_5m": "1798013700000",
-  "AUDJPY_5m": "1798013700000",
-  "CADJPY_5m": "1798013700000",
-  "USDCAD_5m": "1798013700000",
-  "AUDCAD_5m": "1798013700000",
-  "EURAUD_5m": "1798013700000",
-  "GBPAUD_5m": "1798013700000",
-  "USDCHF_5m": "1798013700000",
-  "EURCAD_5m": "1798013700000",
-  "EURJPY_5m": "1798013700000",
-  "BTCUSD_5m": "1798013700000",
-  "EURUSD_5m": "1798013700000",
-  "GBPUSD_5m": "1798013700000",
-  "USDJPY_5m": "1798013700000",
+  "ETHUSD_5m": "1798016400000",
+  "XRPUSD_5m": "1798016400000",
+  "AUDJPY_5m": "1798016400000",
+  "CADJPY_5m": "1798016400000",
+  "USDCAD_5m": "1798016400000",
+  "AUDCAD_5m": "1798016400000",
+  "EURAUD_5m": "1798016400000",
+  "GBPAUD_5m": "1798016400000",
+  "USDCHF_5m": "1798016400000",
+  "EURCAD_5m": "1798016400000",
+  "EURJPY_5m": "1798016400000",
+  "BTCUSD_5m": "1798016400000",
+  "EURUSD_5m": "1798016400000",
+  "GBPUSD_5m": "1798016400000",
+  "USDJPY_5m": "1798016400000",
   "US100_5m": "1797973200000",
-  "AUDUSD_5m": "1798013700000",
-  "GBPJPY_5m": "1798013700000",
-  "BNBUSD_5m": "1798013700000",
-  "SOLUSD_5m": "1798013700000",
-  "ADAUSD_5m": "1798013700000",
-  "DOGEUSD_5m": "1798013700000",
-  "TRXUSD_5m": "1798013700000",
+  "AUDUSD_5m": "1798016400000",
+  "GBPJPY_5m": "1798016400000",
+  "BNBUSD_5m": "1798016400000",
+  "SOLUSD_5m": "1798016400000",
+  "ADAUSD_5m": "1798016400000",
+  "DOGEUSD_5m": "1798016400000",
+  "TRXUSD_5m": "1798016400000",
   "TONUSD_5m": "1782787800000",
-  "LINKUSD_5m": "1798013700000",
-  "BCHUSD_5m": "1798013700000",
-  "LTCUSD_5m": "1798013700000",
-  "AVAXUSD_5m": "1798013700000",
-  "DOTUSD_5m": "1798013700000",
-  "SUIUSD_5m": "1798013700000",
-  "XLMUSD_5m": "1798013700000",
-  "SHIBUSD_5m": "1798013700000",
-  "HBARUSD_5m": "1798013700000",
-  "AAVEUSD_5m": "1798013700000",
-  "UNIUSD_5m": "1798013700000",
-  "PEPEUSD_5m": "1798013700000",
-  "XAGUSD_5m": "1798013492000",
-  "XAUUSD_5m": "1798013493000",
+  "LINKUSD_5m": "1798016400000",
+  "BCHUSD_5m": "1798016400000",
+  "LTCUSD_5m": "1798016400000",
+  "AVAXUSD_5m": "1798016400000",
+  "DOTUSD_5m": "1798016400000",
+  "SUIUSD_5m": "1798016400000",
+  "XLMUSD_5m": "1798016400000",
+  "SHIBUSD_5m": "1798016400000",
+  "HBARUSD_5m": "1798016400000",
+  "AAVEUSD_5m": "1798016400000",
+  "UNIUSD_5m": "1798016400000",
+  "PEPEUSD_5m": "1798016400000",
+  "XAGUSD_5m": "1798016369000",
+  "XAUUSD_5m": "1798016379000",
   "_pending_alerts": [
     {
-      "id": "ADAUSD_1798013100000",
+      "id": "ADAUSD_1798014000000",
       "symbol": "ADAUSD",
-      "direction": "BEAR",
-      "setup_completed": "2026-12-23 09:10:00 WAT",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:25:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "ADAUSD_1798014600000",
+      "symbol": "ADAUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:35:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "AVAXUSD_1798014000000",
+      "symbol": "AVAXUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:25:00 WAT",
       "high_sent": true,
+      "low_sent": false
+    },
+    {
+      "id": "AVAXUSD_1798014600000",
+      "symbol": "AVAXUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:35:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "AVAXUSD_1798014900000",
+      "symbol": "AVAXUSD",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 09:40:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "AVAXUSD_1798015500000",
+      "symbol": "AVAXUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:50:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "AVAXUSD_1798016400000",
+      "symbol": "AVAXUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 10:05:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "DOTUSD_1798014000000",
+      "symbol": "DOTUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:25:00 WAT",
+      "high_sent": true,
+      "low_sent": false
+    },
+    {
+      "id": "XAUUSD_1798016100000",
+      "symbol": "XAUUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 10:00:00 WAT",
+      "high_sent": true,
+      "low_sent": false
+    },
+    {
+      "id": "CADJPY_1798015500000",
+      "symbol": "CADJPY",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:50:00 WAT",
+      "high_sent": true,
+      "low_sent": false
+    },
+    {
+      "id": "LTCUSD_1798014300000",
+      "symbol": "LTCUSD",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 09:30:00 WAT",
+      "high_sent": true,
+      "low_sent": false
+    },
+    {
+      "id": "LTCUSD_1798014600000",
+      "symbol": "LTCUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:35:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "LTCUSD_1798015800000",
+      "symbol": "LTCUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:55:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "SUIUSD_1798014000000",
+      "symbol": "SUIUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:25:00 WAT",
+      "high_sent": true,
+      "low_sent": false
+    },
+    {
+      "id": "SUIUSD_1798015500000",
+      "symbol": "SUIUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:50:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "SUIUSD_1798016400000",
+      "symbol": "SUIUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 10:05:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "DOGEUSD_1798014000000",
+      "symbol": "DOGEUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:25:00 WAT",
+      "high_sent": true,
+      "low_sent": false
+    },
+    {
+      "id": "DOGEUSD_1798014600000",
+      "symbol": "DOGEUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:35:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "DOGEUSD_1798015500000",
+      "symbol": "DOGEUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:50:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "DOGEUSD_1798016100000",
+      "symbol": "DOGEUSD",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 10:00:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "UNIUSD_1798014000000",
+      "symbol": "UNIUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:25:00 WAT",
+      "high_sent": true,
+      "low_sent": false
+    },
+    {
+      "id": "UNIUSD_1798014900000",
+      "symbol": "UNIUSD",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 09:40:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "UNIUSD_1798015800000",
+      "symbol": "UNIUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:55:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "UNIUSD_1798016400000",
+      "symbol": "UNIUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 10:05:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "TRXUSD_1798016100000",
+      "symbol": "TRXUSD",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 10:00:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "BCHUSD_1798014000000",
+      "symbol": "BCHUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:25:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "EURAUD_1798016400000",
+      "symbol": "EURAUD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 10:05:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "GBPAUD_1798016100000",
+      "symbol": "GBPAUD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 10:00:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "XLMUSD_1798014900000",
+      "symbol": "XLMUSD",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 09:40:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "AUDCAD_1798015800000",
+      "symbol": "AUDCAD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:55:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "AUDCAD_1798016400000",
+      "symbol": "AUDCAD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 10:05:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "EURCAD_1798015200000",
+      "symbol": "EURCAD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:45:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "EURCAD_1798016400000",
+      "symbol": "EURCAD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 10:05:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "USDCHF_1798014900000",
+      "symbol": "USDCHF",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 09:40:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "USDCHF_1798016400000",
+      "symbol": "USDCHF",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 10:05:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "XAGUSD_1798015200000",
+      "symbol": "XAGUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:45:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "XAGUSD_1798016100000",
+      "symbol": "XAGUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 10:00:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "ETHUSD_1798014900000",
+      "symbol": "ETHUSD",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 09:40:00 WAT",
+      "high_sent": true,
+      "low_sent": false
+    },
+    {
+      "id": "ETHUSD_1798016400000",
+      "symbol": "ETHUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 10:05:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "HBARUSD_1798015800000",
+      "symbol": "HBARUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:55:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "HBARUSD_1798016100000",
+      "symbol": "HBARUSD",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 10:00:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "USDJPY_1798015500000",
+      "symbol": "USDJPY",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:50:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "USDJPY_1798016100000",
+      "symbol": "USDJPY",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 10:00:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "XRPUSD_1798014600000",
+      "symbol": "XRPUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:35:00 WAT",
+      "high_sent": true,
+      "low_sent": false
+    },
+    {
+      "id": "XRPUSD_1798016400000",
+      "symbol": "XRPUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 10:05:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "LINKUSD_1798014000000",
+      "symbol": "LINKUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:25:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "LINKUSD_1798014600000",
+      "symbol": "LINKUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:35:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "LINKUSD_1798014900000",
+      "symbol": "LINKUSD",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 09:40:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "BNBUSD_1798014000000",
+      "symbol": "BNBUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:25:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "BNBUSD_1798014600000",
+      "symbol": "BNBUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:35:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "BNBUSD_1798015200000",
+      "symbol": "BNBUSD",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 09:45:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "SOLUSD_1798014000000",
+      "symbol": "SOLUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:25:00 WAT",
+      "high_sent": true,
+      "low_sent": false
+    },
+    {
+      "id": "SOLUSD_1798014900000",
+      "symbol": "SOLUSD",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 09:40:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "SOLUSD_1798016400000",
+      "symbol": "SOLUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 10:05:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "BTCUSD_1798014300000",
+      "symbol": "BTCUSD",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 09:30:00 WAT",
+      "high_sent": true,
+      "low_sent": false
+    },
+    {
+      "id": "BTCUSD_1798014600000",
+      "symbol": "BTCUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:35:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "BTCUSD_1798014900000",
+      "symbol": "BTCUSD",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 09:40:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "BTCUSD_1798016400000",
+      "symbol": "BTCUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 10:05:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "AAVEUSD_1798014000000",
+      "symbol": "AAVEUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:25:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "AAVEUSD_1798014600000",
+      "symbol": "AAVEUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:35:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "AAVEUSD_1798015800000",
+      "symbol": "AAVEUSD",
+      "direction": "BULL",
+      "setup_completed": "2026-12-23 09:55:00 WAT",
+      "high_sent": false,
+      "low_sent": false
+    },
+    {
+      "id": "AAVEUSD_1798016100000",
+      "symbol": "AAVEUSD",
+      "direction": "BEAR",
+      "setup_completed": "2026-12-23 10:00:00 WAT",
+      "high_sent": false,
       "low_sent": false
     }
   ]
