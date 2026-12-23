@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "TRXUSD"
+  },
+  {
+    "symbol": "USDCAD"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
     "symbol": "BNBUSD"
   },
   {
@@ -286,15 +295,6 @@
   },
   {
     "symbol": "CADJPY"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "USDCHF"
   },
   {
     "symbol": "USDCHF"
