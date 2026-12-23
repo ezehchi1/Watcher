@@ -16,6 +16,7 @@ MAX_LOGS = 100
 TIMEFRAME = "5m"
 POLL_INTERVAL_SECONDS = 5 * 60
 CATCHUP_CANDLE_LIMIT = 1000
+MAX_ALERT_AGE_SECONDS = 5 * 60
 
 BINANCE_SYMBOLS = {
     "BTCUSD": "BTCUSDT",
@@ -283,12 +284,6 @@ def save_json(path, data):
 
 def process_pair(symbol, config, previous_id, pending_alerts, topic):
     key = f"{symbol}_{TIMEFRAME}"
-    pending_ids = {alert["id"] for alert in pending_alerts}
-    for alert in pending_alerts[:]:
-        if send_signal_notifications(topic, alert):
-            pending_alerts.remove(alert)
-            pending_ids.remove(alert["id"])
-
     try:
         candles = fetch_klines(symbol, limit=CATCHUP_CANDLE_LIMIT)
     except Exception as e:
@@ -305,8 +300,26 @@ def process_pair(symbol, config, previous_id, pending_alerts, topic):
         }
 
     last_open_time = candles[-1]["open_time"]
+    latest_close_time = candles[-1]["close_time"]
+    age_seconds = time.time() - latest_close_time / 1000
+    latest_is_fresh = 0 <= age_seconds <= MAX_ALERT_AGE_SECONDS
+    latest_alert_id = f"{symbol}_{last_open_time}"
+    cursor_to_save = str(last_open_time)
+
+    for alert in pending_alerts[:]:
+        if not latest_is_fresh or alert["id"] != latest_alert_id:
+            print(
+                f"Discarding stale pending alert for {key}: {alert['id']}",
+                flush=True,
+            )
+            pending_alerts.remove(alert)
+        elif send_signal_notifications(topic, alert):
+            pending_alerts.remove(alert)
+
+    pending_ids = {alert["id"] for alert in pending_alerts}
+    skipped_count = 0
     if previous_id is None:
-        first_unprocessed = len(candles) - 1
+        has_new_candle = True
     else:
         try:
             previous_open_time = int(previous_id)
@@ -317,71 +330,79 @@ def process_pair(symbol, config, previous_id, pending_alerts, topic):
                 "pending_alerts": pending_alerts,
             }
 
-        if previous_open_time >= last_open_time:
-            return {
-                "symbol": symbol,
-                "cursor": str(previous_id),
-                "pending_alerts": pending_alerts,
-            }
-
-        first_unprocessed = next(
-            (
-                idx
-                for idx, candle_data in enumerate(candles)
-                if candle_data["open_time"] > previous_open_time
-            ),
-            len(candles),
-        )
-        if previous_open_time < candles[0]["open_time"]:
+        has_new_candle = previous_open_time < last_open_time
+        cursor_to_save = str(max(previous_open_time, last_open_time))
+        if has_new_candle:
+            first_unseen_index = next(
+                (
+                    idx
+                    for idx, candle_data in enumerate(candles)
+                    if candle_data["open_time"] > previous_open_time
+                ),
+                len(candles),
+            )
+            skipped_count = max(0, len(candles) - first_unseen_index - 1)
+        if has_new_candle and previous_open_time < candles[0]["open_time"]:
             print(
                 f"Catch-up history for {key} starts at "
                 f"{candles[0]['open_time']}; older candles are unavailable",
                 flush=True,
             )
-            first_unprocessed = max(first_unprocessed, 1)
 
-    first_unprocessed = max(first_unprocessed, 1)
+    if not latest_is_fresh:
+        print(
+            f"Skipping stale latest candle for {key}: "
+            f"{age_seconds / 60:.1f} minutes old",
+            flush=True,
+        )
+    elif has_new_candle:
+        if previous_id is not None and skipped_count:
+            print(
+                f"Skipping {skipped_count} older unseen candles for {key}; "
+                "only the newest candle can alert",
+                flush=True,
+            )
+    else:
+        has_new_candle = False
+
     new_alerts = []
-    for candle_index in range(first_unprocessed, len(candles)):
-        last_closed = candles[candle_index]
+    if latest_is_fresh and has_new_candle and len(candles) > 1:
+        last_closed = candles[-1]
         signals = []
 
         if config["pattern1"]["enabled"]:
-            p1 = check_pattern_1(candles, candle_index)
+            p1 = check_pattern_1(candles, len(candles) - 1)
             if p1:
                 signals.append(p1)
 
         if config["pattern2"]["enabled"]:
-            p2 = check_pattern_2(candles, config["pattern2"], candle_index)
+            p2 = check_pattern_2(candles, config["pattern2"], len(candles) - 1)
             if p2:
                 signals.append(p2)
 
-        if not signals:
-            continue
-
-        new_alerts.append({"symbol": symbol})
-        direction = "BULL" if "BULL" in signals[0][0] else "BEAR"
-        setup_completed = datetime.fromtimestamp(
-            last_closed["close_time"] / 1000,
-            tz=timezone(timedelta(hours=1)),
-        ).strftime("%Y-%m-%d %H:%M:%S WAT")
-        alert = {
-            "id": f"{symbol}_{last_closed['open_time']}",
-            "symbol": symbol,
-            "direction": direction,
-            "setup_completed": setup_completed,
-            "high_sent": False,
-            "low_sent": False,
-        }
-        if alert["id"] not in pending_ids:
-            pending_alerts.append(alert)
-            pending_ids.add(alert["id"])
-            if send_signal_notifications(topic, alert):
-                pending_alerts.remove(alert)
+        if signals:
+            new_alerts.append({"symbol": symbol})
+            direction = "BULL" if "BULL" in signals[0][0] else "BEAR"
+            setup_completed = datetime.fromtimestamp(
+                last_closed["close_time"] / 1000,
+                tz=timezone(timedelta(hours=1)),
+            ).strftime("%Y-%m-%d %H:%M:%S WAT")
+            alert = {
+                "id": latest_alert_id,
+                "symbol": symbol,
+                "direction": direction,
+                "setup_completed": setup_completed,
+                "high_sent": False,
+                "low_sent": False,
+            }
+            if alert["id"] not in pending_ids:
+                pending_alerts.append(alert)
+                if send_signal_notifications(topic, alert):
+                    pending_alerts.remove(alert)
 
     return {
         "symbol": symbol,
-        "cursor": str(last_open_time),
+        "cursor": cursor_to_save,
         "new_alerts": new_alerts,
         "pending_alerts": pending_alerts,
     }

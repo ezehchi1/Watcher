@@ -188,6 +188,7 @@ class WatcherTests(unittest.TestCase):
                 patch.object(watcher, "LOG_PATH", log_path),
                 patch.object(watcher, "fetch_klines", return_value=candles),
                 patch.object(watcher, "send_push") as send_push,
+                patch.object(watcher.time, "time", return_value=65),
             ):
                 watcher.main()
 
@@ -256,7 +257,7 @@ class WatcherTests(unittest.TestCase):
 
         self.assertEqual(state, {"ETHUSD_5m": "100", "XRPUSD_5m": "100"})
 
-    def test_main_catches_up_each_candle_since_saved_cursor(self):
+    def test_main_skips_stale_catchup_signals_and_only_checks_latest_candle(self):
         config = {
             "watchlist": ["ETHUSD"],
             "pattern1": {"enabled": True},
@@ -279,7 +280,22 @@ class WatcherTests(unittest.TestCase):
             log_path = os.path.join(directory, "alerts.json")
             for path, data in (
                 (config_path, config),
-                (state_path, {"ETHUSD_5m": "1000"}),
+                (
+                    state_path,
+                    {
+                        "ETHUSD_5m": "1000",
+                        "_pending_alerts": [
+                            {
+                                "id": "ETHUSD_1000",
+                                "symbol": "ETHUSD",
+                                "direction": "BULL",
+                                "setup_completed": "1970-01-01 01:01:00 WAT",
+                                "high_sent": True,
+                                "low_sent": False,
+                            }
+                        ],
+                    },
+                ),
                 (log_path, []),
             ):
                 with open(path, "w") as file:
@@ -291,6 +307,7 @@ class WatcherTests(unittest.TestCase):
                 patch.object(watcher, "LOG_PATH", log_path),
                 patch.object(watcher, "fetch_klines", return_value=candles),
                 patch.object(watcher, "send_push") as send_push,
+                patch.object(watcher.time, "time", return_value=65),
             ):
                 watcher.main()
 
@@ -300,15 +317,44 @@ class WatcherTests(unittest.TestCase):
                 logs = json.load(file)
 
         self.assertEqual(state["ETHUSD_5m"], "3000")
-        self.assertEqual(len(logs), 2)
+        self.assertNotIn("_pending_alerts", state)
+        self.assertEqual(len(logs), 1)
         self.assertEqual(
             {
                 call.kwargs["title"]
                 for call in send_push.call_args_list
                 if call.kwargs["priority"] == "low"
             },
-            {"ETHUSD BULL", "ETHUSD BEAR"},
+            {"ETHUSD BEAR"},
         )
+        self.assertEqual(send_push.call_count, 2)
+
+    def test_process_pair_drops_signal_when_latest_candle_is_stale(self):
+        config = {
+            "pattern1": {"enabled": True},
+            "pattern2": {"enabled": False},
+        }
+        candles = [
+            candle(1000, 12, 13, 9, 10),
+            candle(2000, 10, 14, 9, 13),
+        ]
+
+        with (
+            patch.object(watcher, "fetch_klines", return_value=candles),
+            patch.object(watcher, "send_push") as send_push,
+            patch.object(watcher.time, "time", return_value=600),
+        ):
+            result = watcher.process_pair(
+                "ETHUSD",
+                config,
+                "1000",
+                [],
+                "test-topic",
+            )
+
+        send_push.assert_not_called()
+        self.assertEqual(result["cursor"], "2000")
+        self.assertEqual(result["new_alerts"], [])
 
     def test_main_sends_pair_notifications_independently(self):
         config = {
@@ -348,6 +394,7 @@ class WatcherTests(unittest.TestCase):
                 patch.object(watcher, "LOG_PATH", log_path),
                 patch.object(watcher, "fetch_klines", return_value=candles),
                 patch.object(watcher, "send_push", side_effect=send_push) as push,
+                patch.object(watcher.time, "time", return_value=65),
             ):
                 watcher.main()
 
@@ -438,6 +485,7 @@ class WatcherTests(unittest.TestCase):
                     "send_push",
                     side_effect=[None, RuntimeError("HTTP 429")],
                 ),
+                patch.object(watcher.time, "time", return_value=65),
             ):
                 watcher.main()
 
@@ -453,6 +501,7 @@ class WatcherTests(unittest.TestCase):
                 patch.object(watcher, "LOG_PATH", log_path),
                 patch.object(watcher, "fetch_klines", return_value=candles),
                 patch.object(watcher, "send_push") as send_push,
+                patch.object(watcher.time, "time", return_value=65),
             ):
                 watcher.main()
 

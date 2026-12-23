@@ -10,14 +10,17 @@ notifications and dashboard entries contain only the pair name. Each configured
 pair runs in its own process, and its matching signal is sent as soon as that
 pair's data returns rather than waiting for the full watchlist scan. Processes
 share the GitHub runner's CPU and network capacity; they do not get separate
-servers. If a scan was delayed, the watcher evaluates all newly closed candles
-still returned by the data source (up to 1,000 candles per pair) and sends each
-matching setup.
+servers. The watcher fetches up to 1,000 candles to find the newest close and
+compare it with the saved cursor, but evaluates only that newest candle for an
+alert. It sends only if the candle closed within the last five minutes. Older
+missed signals and stale pending notifications are skipped, not delivered
+later in a batch.
 If the saved cursor is older than the available history, it logs that older
 candles could not be recovered. Notifications are dispatched concurrently
 with up to one worker per watchlist pair. Each message retries ntfy rate limits
-independently; failed sends stay pending for a later run, including whether
-the high-priority message was already delivered.
+independently; failed sends stay pending only while their candle is still
+newest and fresh, including whether the high-priority message was already
+delivered.
 
 GitHub Actions controls when scheduled runs are started. The workflow cannot
 reboot or force GitHub's scheduler to start a delayed run sooner.
