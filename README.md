@@ -12,7 +12,9 @@ its data returns rather than waiting for the full watchlist scan. If a scan
 was delayed, the watcher evaluates all newly closed candles still returned by
 the data source (up to 1,000 candles per pair) and sends each matching setup.
 If the saved cursor is older than the available history, it logs that older
-candles could not be recovered.
+candles could not be recovered. Notifications are queued and delivered
+sequentially to avoid ntfy rate limits; failed sends stay pending for a later
+run, including whether the high-priority message was already delivered.
 
 GitHub Actions controls when scheduled runs are started. The workflow cannot
 reboot or force GitHub's scheduler to start a delayed run sooner.

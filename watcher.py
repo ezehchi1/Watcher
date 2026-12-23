@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote as url_quote
@@ -226,24 +227,45 @@ def send_push(topic: str, title: str, message: str, priority: str = "high"):
         },
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=10) as _:
-        pass
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=10) as _:
+                return
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 2:
+                raise
+            try:
+                retry_after = float(e.headers.get("Retry-After", "5"))
+            except (TypeError, ValueError):
+                retry_after = 5 * (attempt + 1)
+            if retry_after > 60:
+                raise
+            time.sleep(max(retry_after, 1))
 
 
-def send_signal_notifications(topic: str, symbol: str, direction: str, setup_completed: str):
+def send_signal_notifications(topic: str, alert: dict) -> bool:
+    symbol = alert["symbol"]
+    direction = alert["direction"]
+    setup_completed = alert["setup_completed"]
     messages = (
-        ("Got it", "Got it", "high"),
+        ("high_sent", "Got it", "Got it", "high"),
         (
+            "low_sent",
             f"{symbol} {direction}",
             f"{symbol} {direction}\nSetup completed: {setup_completed}",
             "low",
         ),
     )
-    for title, message, priority in messages:
+    for sent_key, title, message, priority in messages:
+        if alert.get(sent_key):
+            continue
         try:
             send_push(topic=topic, title=title, message=message, priority=priority)
         except Exception as e:
             print(f"Error sending {priority}-priority alert for {symbol}: {e}", flush=True)
+            return False
+        alert[sent_key] = True
+    return True
 
 
 def load_json(path, default):
@@ -264,12 +286,31 @@ def main():
     logs = load_json(LOG_PATH, [])
 
     topic = config["ntfy_topic"]
+    pending_alerts = state.setdefault("_pending_alerts", [])
 
     new_alerts = []
     notification_futures = []
+    notification_delivery_blocked = [False]
 
     with ThreadPoolExecutor(max_workers=20) as executor:
-        with ThreadPoolExecutor(max_workers=20) as notification_executor:
+        with ThreadPoolExecutor(max_workers=1) as notification_executor:
+            def submit_notification(alert):
+                def deliver():
+                    if notification_delivery_blocked[0]:
+                        return False
+                    delivered = send_signal_notifications(topic, alert)
+                    if not delivered:
+                        notification_delivery_blocked[0] = True
+                    return delivered
+
+                notification_futures.append(
+                    (alert, notification_executor.submit(deliver))
+                )
+
+            pending_ids = {alert["id"] for alert in pending_alerts}
+            for pending_alert in pending_alerts:
+                submit_notification(pending_alert)
+
             futures = {
                 executor.submit(
                     fetch_klines,
@@ -345,20 +386,32 @@ def main():
                             last_closed["close_time"] / 1000,
                             tz=timezone(timedelta(hours=1)),
                         ).strftime("%Y-%m-%d %H:%M:%S WAT")
-                        notification_futures.append(
-                            notification_executor.submit(
-                                send_signal_notifications,
-                                topic,
-                                symbol,
-                                direction,
-                                setup_completed,
-                            )
-                        )
+                        alert = {
+                            "id": f"{symbol}_{last_closed['open_time']}",
+                            "symbol": symbol,
+                            "direction": direction,
+                            "setup_completed": setup_completed,
+                            "high_sent": False,
+                            "low_sent": False,
+                        }
+                        if alert["id"] not in pending_ids:
+                            pending_alerts.append(alert)
+                            pending_ids.add(alert["id"])
+                            submit_notification(alert)
 
                 state[key] = str(last_open_time)
 
-        for notification_future in notification_futures:
-            notification_future.result()
+        completed_alert_ids = set()
+        for alert, notification_future in notification_futures:
+            if notification_future.result():
+                completed_alert_ids.add(alert["id"])
+        if completed_alert_ids:
+            pending_alerts[:] = [
+                alert for alert in pending_alerts
+                if alert["id"] not in completed_alert_ids
+            ]
+        if not pending_alerts:
+            state.pop("_pending_alerts", None)
 
     if new_alerts:
         logs = logs[:MAX_LOGS]

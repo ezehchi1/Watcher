@@ -248,7 +248,11 @@ class WatcherTests(unittest.TestCase):
         config = {
             "watchlist": ["ETHUSD"],
             "pattern1": {"enabled": True},
-            "pattern2": {"enabled": False, "min_pullback_candles": 1, "max_pullback_candles": 4},
+            "pattern2": {
+                "enabled": False,
+                "min_pullback_candles": 1,
+                "max_pullback_candles": 4,
+            },
             "ntfy_topic": "test-topic",
         }
         candles = [
@@ -294,7 +298,7 @@ class WatcherTests(unittest.TestCase):
             {"ETHUSD BULL", "ETHUSD BEAR"},
         )
 
-    def test_main_sends_each_pair_notifications_concurrently(self):
+    def test_main_sends_each_pair_notifications(self):
         config = {
             "watchlist": ["ETHUSD", "XRPUSD"],
             "pattern1": {"enabled": True},
@@ -307,11 +311,6 @@ class WatcherTests(unittest.TestCase):
         ]
         candles[-2] = candle(19, 10.2, 12, 8.2, 9.8)
         candles[-1] = candle(20, 10.2, 13, 10.1, 12)
-        notification_barrier = threading.Barrier(2)
-
-        def send_push(**_kwargs):
-            notification_barrier.wait(timeout=2)
-
         with tempfile.TemporaryDirectory() as directory:
             config_path = os.path.join(directory, "config.json")
             state_path = os.path.join(directory, "state.json")
@@ -325,11 +324,108 @@ class WatcherTests(unittest.TestCase):
                 patch.object(watcher, "STATE_PATH", state_path),
                 patch.object(watcher, "LOG_PATH", log_path),
                 patch.object(watcher, "fetch_klines", return_value=candles),
-                patch.object(watcher, "send_push", side_effect=send_push) as push,
+                patch.object(watcher, "send_push") as push,
             ):
                 watcher.main()
 
         self.assertEqual(push.call_count, 4)
+
+    def test_pending_alert_resumes_after_partial_delivery(self):
+        alert = {
+            "id": "ETHUSD_2000",
+            "symbol": "ETHUSD",
+            "direction": "BULL",
+            "setup_completed": "1970-01-01 01:01:00 WAT",
+            "high_sent": False,
+            "low_sent": False,
+        }
+
+        with patch.object(
+            watcher,
+            "send_push",
+            side_effect=[None, RuntimeError("temporary ntfy failure")],
+        ) as send_push:
+            self.assertFalse(watcher.send_signal_notifications("test-topic", alert))
+
+        self.assertTrue(alert["high_sent"])
+        self.assertFalse(alert["low_sent"])
+        self.assertEqual(send_push.call_count, 2)
+
+        with patch.object(watcher, "send_push") as send_push:
+            self.assertTrue(watcher.send_signal_notifications("test-topic", alert))
+
+        send_push.assert_called_once_with(
+            topic="test-topic",
+            title="ETHUSD BULL",
+            message="ETHUSD BULL\nSetup completed: 1970-01-01 01:01:00 WAT",
+            priority="low",
+        )
+
+    def test_main_persists_and_retries_rate_limited_alert(self):
+        config = {
+            "watchlist": ["ETHUSD"],
+            "pattern1": {"enabled": True},
+            "pattern2": {
+                "enabled": False,
+                "min_pullback_candles": 1,
+                "max_pullback_candles": 4,
+            },
+            "ntfy_topic": "test-topic",
+        }
+        candles = [
+            candle(1000, 12, 13, 9, 10),
+            candle(2000, 10, 14, 9, 13),
+        ]
+
+        with tempfile.TemporaryDirectory() as directory:
+            config_path = os.path.join(directory, "config.json")
+            state_path = os.path.join(directory, "state.json")
+            log_path = os.path.join(directory, "alerts.json")
+            for path, data in (
+                (config_path, config),
+                (state_path, {"ETHUSD_5m": "1000"}),
+                (log_path, []),
+            ):
+                with open(path, "w") as file:
+                    json.dump(data, file)
+
+            with (
+                patch.object(watcher, "CONFIG_PATH", config_path),
+                patch.object(watcher, "STATE_PATH", state_path),
+                patch.object(watcher, "LOG_PATH", log_path),
+                patch.object(watcher, "fetch_klines", return_value=candles),
+                patch.object(
+                    watcher,
+                    "send_push",
+                    side_effect=[None, RuntimeError("HTTP 429")],
+                ),
+            ):
+                watcher.main()
+
+            with open(state_path) as file:
+                state = json.load(file)
+            self.assertEqual(len(state["_pending_alerts"]), 1)
+            self.assertTrue(state["_pending_alerts"][0]["high_sent"])
+            self.assertFalse(state["_pending_alerts"][0]["low_sent"])
+
+            with (
+                patch.object(watcher, "CONFIG_PATH", config_path),
+                patch.object(watcher, "STATE_PATH", state_path),
+                patch.object(watcher, "LOG_PATH", log_path),
+                patch.object(watcher, "fetch_klines", return_value=candles),
+                patch.object(watcher, "send_push") as send_push,
+            ):
+                watcher.main()
+
+            send_push.assert_called_once_with(
+                topic="test-topic",
+                title="ETHUSD BULL",
+                message="ETHUSD BULL\nSetup completed: 1970-01-01 01:01:02 WAT",
+                priority="low",
+            )
+            with open(state_path) as file:
+                state = json.load(file)
+            self.assertNotIn("_pending_alerts", state)
 
 
 if __name__ == "__main__":
