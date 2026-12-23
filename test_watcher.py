@@ -219,7 +219,7 @@ class WatcherTests(unittest.TestCase):
         barrier = threading.Barrier(2)
 
         def fetch(_symbol, limit):
-            self.assertEqual(limit, 40)
+            self.assertEqual(limit, watcher.CATCHUP_CANDLE_LIMIT)
             barrier.wait(timeout=2)
             return [candle(100, 10, 10, 10, 10)]
 
@@ -243,6 +243,56 @@ class WatcherTests(unittest.TestCase):
                 state = json.load(file)
 
         self.assertEqual(state, {"ETHUSD_5m": "100", "XRPUSD_5m": "100"})
+
+    def test_main_catches_up_each_candle_since_saved_cursor(self):
+        config = {
+            "watchlist": ["ETHUSD"],
+            "pattern1": {"enabled": True},
+            "pattern2": {"enabled": False, "min_pullback_candles": 1, "max_pullback_candles": 4},
+            "ntfy_topic": "test-topic",
+        }
+        candles = [
+            candle(1000, 12, 13, 9, 10),
+            candle(2000, 10, 14, 9, 13),
+            candle(3000, 13, 14, 8, 9),
+        ]
+
+        with tempfile.TemporaryDirectory() as directory:
+            config_path = os.path.join(directory, "config.json")
+            state_path = os.path.join(directory, "state.json")
+            log_path = os.path.join(directory, "alerts.json")
+            for path, data in (
+                (config_path, config),
+                (state_path, {"ETHUSD_5m": "1000"}),
+                (log_path, []),
+            ):
+                with open(path, "w") as file:
+                    json.dump(data, file)
+
+            with (
+                patch.object(watcher, "CONFIG_PATH", config_path),
+                patch.object(watcher, "STATE_PATH", state_path),
+                patch.object(watcher, "LOG_PATH", log_path),
+                patch.object(watcher, "fetch_klines", return_value=candles),
+                patch.object(watcher, "send_push") as send_push,
+            ):
+                watcher.main()
+
+            with open(state_path) as file:
+                state = json.load(file)
+            with open(log_path) as file:
+                logs = json.load(file)
+
+        self.assertEqual(state["ETHUSD_5m"], "3000")
+        self.assertEqual(len(logs), 2)
+        self.assertEqual(
+            {
+                call.kwargs["title"]
+                for call in send_push.call_args_list
+                if call.kwargs["priority"] == "low"
+            },
+            {"ETHUSD BULL", "ETHUSD BEAR"},
+        )
 
     def test_main_sends_each_pair_notifications_concurrently(self):
         config = {

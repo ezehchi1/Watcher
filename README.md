@@ -8,7 +8,14 @@ queried from Binance's USDT markets and displayed with USD pair names. US100
 uses Yahoo's Nasdaq-100 index symbol as its market-data proxy. Push
 notifications and dashboard entries contain only the pair name. Up to 20
 pairs are fetched concurrently, and each matching signal is sent as soon as
-its data returns rather than waiting for the full watchlist scan.
+its data returns rather than waiting for the full watchlist scan. If a scan
+was delayed, the watcher evaluates all newly closed candles still returned by
+the data source (up to 1,000 candles per pair) and sends each matching setup.
+If the saved cursor is older than the available history, it logs that older
+candles could not be recovered.
+
+GitHub Actions controls when scheduled runs are started. The workflow cannot
+reboot or force GitHub's scheduler to start a delayed run sooner.
 
 ## Always-on Linux server
 

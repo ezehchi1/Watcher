@@ -13,6 +13,7 @@ LOG_PATH = "alerts.json"
 MAX_LOGS = 100
 TIMEFRAME = "5m"
 POLL_INTERVAL_SECONDS = 5 * 60
+CATCHUP_CANDLE_LIMIT = 1000
 
 BINANCE_SYMBOLS = {
     "BTCUSD": "BTCUSDT",
@@ -138,9 +139,10 @@ def is_bearish(c) -> bool:
     return c["close"] < c["open"]
 
 
-def check_pattern_1(candles):
+def check_pattern_1(candles, index=-1):
     """Alert when a same-color close first breaks the previous opposite candle's body."""
-    curr_c = candles[-1]
+    current_index = index if index >= 0 else len(candles) + index
+    curr_c = candles[current_index]
     if is_bullish(curr_c):
         direction = "BULL"
         opposite = is_bearish
@@ -156,7 +158,7 @@ def check_pattern_1(candles):
     else:
         return None
 
-    prev_idx = len(candles) - 2
+    prev_idx = current_index - 1
     while prev_idx >= 0 and same_direction(candles[prev_idx]):
         prev_idx -= 1
     if prev_idx < 0 or not opposite(candles[prev_idx]):
@@ -164,7 +166,7 @@ def check_pattern_1(candles):
 
     opposite_candle = candles[prev_idx]
     level = boundary(opposite_candle["open"], opposite_candle["close"])
-    previous_close = candles[-2]["close"]
+    previous_close = candles[current_index - 1]["close"]
     if direction == "BULL":
         broke_body = curr_c["close"] > level
         already_broke = previous_close > level
@@ -176,16 +178,17 @@ def check_pattern_1(candles):
     return None
 
 
-def check_pattern_2(candles, cfg):
+def check_pattern_2(candles, cfg, index=-1):
     """Confirmed candle engulfs the immediate preceding same-color pullback candle(s)."""
-    curr_c = candles[-1]
+    current_index = index if index >= 0 else len(candles) + index
+    curr_c = candles[current_index]
     min_k = cfg["min_pullback_candles"]
     max_k = cfg["max_pullback_candles"]
 
     if is_bearish(curr_c):
         # Count consecutive bullish (green) pullback candles before curr_c
         pullback = []
-        for idx in range(len(candles) - 2, max(-1, len(candles) - 2 - max_k), -1):
+        for idx in range(current_index - 1, max(-1, current_index - 1 - max_k), -1):
             if is_bullish(candles[idx]):
                 pullback.append(candles[idx])
             else:
@@ -198,7 +201,7 @@ def check_pattern_2(candles, cfg):
     elif is_bullish(curr_c):
         # Count consecutive bearish (red) pullback candles before curr_c
         pullback = []
-        for idx in range(len(candles) - 2, max(-1, len(candles) - 2 - max_k), -1):
+        for idx in range(current_index - 1, max(-1, current_index - 1 - max_k), -1):
             if is_bearish(candles[idx]):
                 pullback.append(candles[idx])
             else:
@@ -268,7 +271,11 @@ def main():
     with ThreadPoolExecutor(max_workers=20) as executor:
         with ThreadPoolExecutor(max_workers=20) as notification_executor:
             futures = {
-                executor.submit(fetch_klines, symbol, limit=40): symbol
+                executor.submit(
+                    fetch_klines,
+                    symbol,
+                    limit=CATCHUP_CANDLE_LIMIT,
+                ): symbol
                 for symbol in config["watchlist"]
             }
 
@@ -284,43 +291,71 @@ def main():
                     print(f"Error fetching {key}: no closed candles returned")
                     continue
 
-                last_closed = candles[-1]
-                candle_id = str(last_closed["open_time"])
-                if state.get(key) == candle_id:
-                    continue  # Already evaluated this closed candle
+                last_open_time = candles[-1]["open_time"]
+                previous_id = state.get(key)
+                if previous_id is None:
+                    first_unprocessed = len(candles) - 1
+                else:
+                    try:
+                        previous_open_time = int(previous_id)
+                    except (TypeError, ValueError):
+                        print(f"Invalid saved candle cursor for {key}: {previous_id!r}")
+                        continue
 
-                signals = []
+                    if previous_open_time >= last_open_time:
+                        continue
 
-                if config["pattern1"]["enabled"]:
-                    p1 = check_pattern_1(candles)
-                    if p1:
-                        signals.append(p1)
-
-                if config["pattern2"]["enabled"]:
-                    p2 = check_pattern_2(candles, config["pattern2"])
-                    if p2:
-                        signals.append(p2)
-
-                if signals:
-                    entry = {"symbol": symbol}
-                    new_alerts.append(entry)
-                    logs.insert(0, entry)
-                    direction = "BULL" if "BULL" in signals[0][0] else "BEAR"
-                    setup_completed = datetime.fromtimestamp(
-                        last_closed["close_time"] / 1000,
-                        tz=timezone(timedelta(hours=1)),
-                    ).strftime("%Y-%m-%d %H:%M:%S WAT")
-                    notification_futures.append(
-                        notification_executor.submit(
-                            send_signal_notifications,
-                            topic,
-                            symbol,
-                            direction,
-                            setup_completed,
-                        )
+                    first_unprocessed = next(
+                        (
+                            idx
+                            for idx, candle_data in enumerate(candles)
+                            if candle_data["open_time"] > previous_open_time
+                        ),
+                        len(candles),
                     )
+                    if previous_open_time < candles[0]["open_time"]:
+                        print(
+                            f"Catch-up history for {key} starts at "
+                            f"{candles[0]['open_time']}; older candles are unavailable",
+                            flush=True,
+                        )
+                        first_unprocessed = max(first_unprocessed, 1)
 
-                state[key] = candle_id
+                first_unprocessed = max(first_unprocessed, 1)
+                for candle_index in range(first_unprocessed, len(candles)):
+                    last_closed = candles[candle_index]
+                    signals = []
+
+                    if config["pattern1"]["enabled"]:
+                        p1 = check_pattern_1(candles, candle_index)
+                        if p1:
+                            signals.append(p1)
+
+                    if config["pattern2"]["enabled"]:
+                        p2 = check_pattern_2(candles, config["pattern2"], candle_index)
+                        if p2:
+                            signals.append(p2)
+
+                    if signals:
+                        entry = {"symbol": symbol}
+                        new_alerts.append(entry)
+                        logs.insert(0, entry)
+                        direction = "BULL" if "BULL" in signals[0][0] else "BEAR"
+                        setup_completed = datetime.fromtimestamp(
+                            last_closed["close_time"] / 1000,
+                            tz=timezone(timedelta(hours=1)),
+                        ).strftime("%Y-%m-%d %H:%M:%S WAT")
+                        notification_futures.append(
+                            notification_executor.submit(
+                                send_signal_notifications,
+                                topic,
+                                symbol,
+                                direction,
+                                setup_completed,
+                            )
+                        )
+
+                state[key] = str(last_open_time)
 
         for notification_future in notification_futures:
             notification_future.result()
@@ -347,7 +382,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--loop",
         action="store_true",
-        help="poll continuously every minute instead of running one scan",
+        help="poll continuously at five-minute boundaries instead of running once",
     )
     args = parser.parse_args()
     if args.loop:
