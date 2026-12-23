@@ -244,6 +244,43 @@ class WatcherTests(unittest.TestCase):
 
         self.assertEqual(state, {"ETHUSD_5m": "100", "XRPUSD_5m": "100"})
 
+    def test_main_sends_each_pair_notifications_concurrently(self):
+        config = {
+            "watchlist": ["ETHUSD", "XRPUSD"],
+            "pattern1": {"enabled": True},
+            "pattern2": {"enabled": False, "min_pullback_candles": 1, "max_pullback_candles": 4},
+            "ntfy_topic": "test-topic",
+        }
+        candles = [
+            candle(i, 10 + i * 0.1, 11 + i * 0.1, 9 + i * 0.1, 10.5 + i * 0.1)
+            for i in range(20)
+        ]
+        candles[-2] = candle(19, 10.2, 12, 8.2, 9.8)
+        candles[-1] = candle(20, 10.2, 13, 10.1, 12)
+        notification_barrier = threading.Barrier(2)
+
+        def send_push(**_kwargs):
+            notification_barrier.wait(timeout=2)
+
+        with tempfile.TemporaryDirectory() as directory:
+            config_path = os.path.join(directory, "config.json")
+            state_path = os.path.join(directory, "state.json")
+            log_path = os.path.join(directory, "alerts.json")
+            for path, data in ((config_path, config), (state_path, {}), (log_path, [])):
+                with open(path, "w") as file:
+                    json.dump(data, file)
+
+            with (
+                patch.object(watcher, "CONFIG_PATH", config_path),
+                patch.object(watcher, "STATE_PATH", state_path),
+                patch.object(watcher, "LOG_PATH", log_path),
+                patch.object(watcher, "fetch_klines", return_value=candles),
+                patch.object(watcher, "send_push", side_effect=send_push) as push,
+            ):
+                watcher.main()
+
+        self.assertEqual(push.call_count, 4)
+
 
 if __name__ == "__main__":
     unittest.main()

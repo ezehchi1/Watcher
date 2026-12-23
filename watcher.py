@@ -227,6 +227,22 @@ def send_push(topic: str, title: str, message: str, priority: str = "high"):
         pass
 
 
+def send_signal_notifications(topic: str, symbol: str, direction: str, setup_completed: str):
+    messages = (
+        ("Got it", "Got it", "high"),
+        (
+            f"{symbol} {direction}",
+            f"{symbol} {direction}\nSetup completed: {setup_completed}",
+            "low",
+        ),
+    )
+    for title, message, priority in messages:
+        try:
+            send_push(topic=topic, title=title, message=message, priority=priority)
+        except Exception as e:
+            print(f"Error sending {priority}-priority alert for {symbol}: {e}", flush=True)
+
+
 def load_json(path, default):
     if os.path.exists(path):
         with open(path, "r") as f:
@@ -247,60 +263,67 @@ def main():
     topic = config["ntfy_topic"]
 
     new_alerts = []
+    notification_futures = []
 
     with ThreadPoolExecutor(max_workers=20) as executor:
-        futures = {
-            executor.submit(fetch_klines, symbol, limit=40): symbol
-            for symbol in config["watchlist"]
-        }
+        with ThreadPoolExecutor(max_workers=20) as notification_executor:
+            futures = {
+                executor.submit(fetch_klines, symbol, limit=40): symbol
+                for symbol in config["watchlist"]
+            }
 
-        for future in as_completed(futures):
-            symbol = futures[future]
-            key = f"{symbol}_{TIMEFRAME}"
-            try:
-                candles = future.result()
-            except Exception as e:
-                print(f"Error fetching {key}: {e}")
-                continue
-            if not candles:
-                print(f"Error fetching {key}: no closed candles returned")
-                continue
+            for future in as_completed(futures):
+                symbol = futures[future]
+                key = f"{symbol}_{TIMEFRAME}"
+                try:
+                    candles = future.result()
+                except Exception as e:
+                    print(f"Error fetching {key}: {e}")
+                    continue
+                if not candles:
+                    print(f"Error fetching {key}: no closed candles returned")
+                    continue
 
-            last_closed = candles[-1]
-            candle_id = str(last_closed["open_time"])
-            if state.get(key) == candle_id:
-                continue  # Already evaluated this closed candle
+                last_closed = candles[-1]
+                candle_id = str(last_closed["open_time"])
+                if state.get(key) == candle_id:
+                    continue  # Already evaluated this closed candle
 
-            signals = []
+                signals = []
 
-            if config["pattern1"]["enabled"]:
-                p1 = check_pattern_1(candles)
-                if p1:
-                    signals.append(p1)
+                if config["pattern1"]["enabled"]:
+                    p1 = check_pattern_1(candles)
+                    if p1:
+                        signals.append(p1)
 
-            if config["pattern2"]["enabled"]:
-                p2 = check_pattern_2(candles, config["pattern2"])
-                if p2:
-                    signals.append(p2)
+                if config["pattern2"]["enabled"]:
+                    p2 = check_pattern_2(candles, config["pattern2"])
+                    if p2:
+                        signals.append(p2)
 
-            if signals:
-                entry = {"symbol": symbol}
-                new_alerts.append(entry)
-                logs.insert(0, entry)
-                direction = "BULL" if "BULL" in signals[0][0] else "BEAR"
-                setup_completed = datetime.fromtimestamp(
-                    last_closed["close_time"] / 1000,
-                    tz=timezone(timedelta(hours=1)),
-                ).strftime("%Y-%m-%d %H:%M:%S WAT")
-                send_push(topic=topic, title="Got it", message="Got it", priority="high")
-                send_push(
-                    topic=topic,
-                    title=f"{symbol} {direction}",
-                    message=f"{symbol} {direction}\nSetup completed: {setup_completed}",
-                    priority="low",
-                )
+                if signals:
+                    entry = {"symbol": symbol}
+                    new_alerts.append(entry)
+                    logs.insert(0, entry)
+                    direction = "BULL" if "BULL" in signals[0][0] else "BEAR"
+                    setup_completed = datetime.fromtimestamp(
+                        last_closed["close_time"] / 1000,
+                        tz=timezone(timedelta(hours=1)),
+                    ).strftime("%Y-%m-%d %H:%M:%S WAT")
+                    notification_futures.append(
+                        notification_executor.submit(
+                            send_signal_notifications,
+                            topic,
+                            symbol,
+                            direction,
+                            setup_completed,
+                        )
+                    )
 
-            state[key] = candle_id
+                state[key] = candle_id
+
+        for notification_future in notification_futures:
+            notification_future.result()
 
     if new_alerts:
         logs = logs[:MAX_LOGS]
