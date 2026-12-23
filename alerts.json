@@ -1,5 +1,32 @@
 [
   {
+    "symbol": "AAVEUSD"
+  },
+  {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "BNBUSD"
+  },
+  {
+    "symbol": "DOGEUSD"
+  },
+  {
+    "symbol": "SOLUSD"
+  },
+  {
+    "symbol": "GBPJPY"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
     "symbol": "AVAXUSD"
   },
   {
@@ -271,32 +298,5 @@
   },
   {
     "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "AAVEUSD"
-  },
-  {
-    "symbol": "AAVEUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "LINKUSD"
   }
 ]
