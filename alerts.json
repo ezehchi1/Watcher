@@ -1,5 +1,17 @@
 [
   {
+    "symbol": "SOLUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
     "symbol": "AAVEUSD"
   },
   {
@@ -286,17 +298,5 @@
   },
   {
     "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "XRPUSD"
   }
 ]
