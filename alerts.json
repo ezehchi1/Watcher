@@ -1,5 +1,23 @@
 [
   {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "TRXUSD"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
+    "symbol": "AUDUSD"
+  },
+  {
+    "symbol": "USDCAD"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
     "symbol": "SOLUSD"
   },
   {
@@ -280,23 +298,5 @@
   },
   {
     "symbol": "US100"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "AUDCAD"
-  },
-  {
-    "symbol": "EURAUD"
-  },
-  {
-    "symbol": "HBARUSD"
-  },
-  {
-    "symbol": "XLMUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
   }
 ]
