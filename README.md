@@ -17,7 +17,7 @@ a Linux service account named `watcher`. Install the repository and service
 unit:
 
 ```sh
-sudo useradd --system --user-group --create-home --home-dir /opt/watcher --shell /usr/sbin/nologin watcher
+sudo useradd --system --user-group --home-dir /opt/watcher --no-create-home --shell /usr/sbin/nologin watcher
 sudo git clone https://github.com/ezehchi1/Watcher.git /opt/watcher
 sudo chown -R watcher:watcher /opt/watcher
 sudo cp /opt/watcher/deploy/watcher.service /etc/systemd/system/watcher.service
