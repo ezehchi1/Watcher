@@ -1,5 +1,26 @@
 [
   {
+    "symbol": "BNBUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
+    "symbol": "GBPJPY"
+  },
+  {
+    "symbol": "GBPUSD"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
+    "symbol": "US100"
+  },
+  {
+    "symbol": "CADJPY"
+  },
+  {
     "symbol": "PEPEUSD"
   },
   {
@@ -277,26 +298,5 @@
   },
   {
     "symbol": "USDCHF"
-  },
-  {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "EURJPY"
   }
 ]
