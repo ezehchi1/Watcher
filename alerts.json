@@ -1,5 +1,29 @@
 [
   {
+    "symbol": "GBPUSD"
+  },
+  {
+    "symbol": "AUDUSD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
+    "symbol": "AUDJPY"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
     "symbol": "BCHUSD"
   },
   {
@@ -274,29 +298,5 @@
   },
   {
     "symbol": "EURAUD"
-  },
-  {
-    "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "USDCAD"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "HBARUSD"
-  },
-  {
-    "symbol": "AAVEUSD"
-  },
-  {
-    "symbol": "PEPEUSD"
-  },
-  {
-    "symbol": "LTCUSD"
   }
 ]
