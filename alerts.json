@@ -1,5 +1,20 @@
 [
   {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "AUDUSD"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
     "symbol": "GBPUSD"
   },
   {
@@ -283,20 +298,5 @@
   },
   {
     "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "US100"
-  },
-  {
-    "symbol": "EURAUD"
   }
 ]
