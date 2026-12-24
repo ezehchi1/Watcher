@@ -6,6 +6,27 @@
     "symbol": "LINKUSD"
   },
   {
+    "symbol": "SOLUSD"
+  },
+  {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "LINKUSD"
+  },
+  {
     "symbol": "XRPUSD"
   },
   {
@@ -277,26 +298,5 @@
   },
   {
     "symbol": "CADJPY"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "USDJPY"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "AUDCAD"
-  },
-  {
-    "symbol": "EURCAD"
-  },
-  {
-    "symbol": "EURUSD"
-  },
-  {
-    "symbol": "USDCAD"
   }
 ]
