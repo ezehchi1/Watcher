@@ -1,5 +1,38 @@
 [
   {
+    "symbol": "AAVEUSD"
+  },
+  {
+    "symbol": "BCHUSD"
+  },
+  {
+    "symbol": "LINKUSD"
+  },
+  {
+    "symbol": "DOGEUSD"
+  },
+  {
+    "symbol": "ADAUSD"
+  },
+  {
+    "symbol": "BNBUSD"
+  },
+  {
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "USDCAD"
+  },
+  {
+    "symbol": "CADJPY"
+  },
+  {
     "symbol": "UNIUSD"
   },
   {
@@ -265,38 +298,5 @@
   },
   {
     "symbol": "BNBUSD"
-  },
-  {
-    "symbol": "ADAUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "EURAUD"
-  },
-  {
-    "symbol": "US100"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "EURUSD"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "DOTUSD"
-  },
-  {
-    "symbol": "TRXUSD"
-  },
-  {
-    "symbol": "CADJPY"
   }
 ]
