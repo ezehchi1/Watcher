@@ -1,5 +1,17 @@
 [
   {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "USDJPY"
+  },
+  {
+    "symbol": "AUDJPY"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
     "symbol": "SUIUSD"
   },
   {
@@ -286,17 +298,5 @@
   },
   {
     "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "HBARUSD"
-  },
-  {
-    "symbol": "BCHUSD"
   }
 ]
