@@ -1,5 +1,8 @@
 [
   {
+    "symbol": "EURJPY"
+  },
+  {
     "symbol": "XLMUSD"
   },
   {
@@ -295,8 +298,5 @@
   },
   {
     "symbol": "AUDCAD"
-  },
-  {
-    "symbol": "EURAUD"
   }
 ]
