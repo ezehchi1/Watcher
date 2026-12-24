@@ -1,5 +1,23 @@
 [
   {
+    "symbol": "BCHUSD"
+  },
+  {
+    "symbol": "TRXUSD"
+  },
+  {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
+    "symbol": "GBPUSD"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
     "symbol": "AAVEUSD"
   },
   {
@@ -280,23 +298,5 @@
   },
   {
     "symbol": "BCHUSD"
-  },
-  {
-    "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "USDCAD"
-  },
-  {
-    "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "ADAUSD"
   }
 ]
