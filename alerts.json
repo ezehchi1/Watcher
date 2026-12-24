@@ -1,5 +1,29 @@
 [
   {
+    "symbol": "AAVEUSD"
+  },
+  {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "USDJPY"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
+    "symbol": "GBPUSD"
+  },
+  {
     "symbol": "EURJPY"
   },
   {
@@ -274,29 +298,5 @@
   },
   {
     "symbol": "USDCHF"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "SUIUSD"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "USDJPY"
-  },
-  {
-    "symbol": "AUDCAD"
   }
 ]
