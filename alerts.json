@@ -1,5 +1,20 @@
 [
   {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "AAVEUSD"
+  },
+  {
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "AUDJPY"
+  },
+  {
     "symbol": "SOLUSD"
   },
   {
@@ -283,20 +298,5 @@
   },
   {
     "symbol": "AUDUSD"
-  },
-  {
-    "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "EURCAD"
-  },
-  {
-    "symbol": "AUDCAD"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "AUDJPY"
   }
 ]
