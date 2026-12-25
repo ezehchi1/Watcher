@@ -1,5 +1,20 @@
 [
   {
+    "symbol": "BNBUSD"
+  },
+  {
+    "symbol": "HBARUSD"
+  },
+  {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "LINKUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
     "symbol": "XLMUSD"
   },
   {
@@ -283,20 +298,5 @@
   },
   {
     "symbol": "USDCAD"
-  },
-  {
-    "symbol": "CADJPY"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "LTCUSD"
   }
 ]
