@@ -3,6 +3,9 @@
     "symbol": "HBARUSD"
   },
   {
+    "symbol": "HBARUSD"
+  },
+  {
     "symbol": "AAVEUSD"
   },
   {
@@ -295,8 +298,5 @@
   },
   {
     "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
   }
 ]
