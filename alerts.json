@@ -1,5 +1,17 @@
 [
   {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "LINKUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
     "symbol": "AAVEUSD"
   },
   {
@@ -286,17 +298,5 @@
   },
   {
     "symbol": "EURCAD"
-  },
-  {
-    "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "XLMUSD"
-  },
-  {
-    "symbol": "TRXUSD"
   }
 ]
