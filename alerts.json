@@ -1,5 +1,8 @@
 [
   {
+    "symbol": "GBPJPY"
+  },
+  {
     "symbol": "LTCUSD"
   },
   {
@@ -295,8 +298,5 @@
   },
   {
     "symbol": "USDJPY"
-  },
-  {
-    "symbol": "EURCAD"
   }
 ]
