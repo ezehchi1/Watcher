@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "LTCUSD"
+  },
+  {
     "symbol": "AAVEUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "SUIUSD"
-  },
-  {
-    "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "ETHUSD"
   }
 ]
