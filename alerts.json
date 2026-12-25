@@ -1,5 +1,8 @@
 [
   {
+    "symbol": "HBARUSD"
+  },
+  {
     "symbol": "XRPUSD"
   },
   {
@@ -295,8 +298,5 @@
   },
   {
     "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "LINKUSD"
   }
 ]
