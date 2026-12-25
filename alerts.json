@@ -1,5 +1,11 @@
 [
   {
+    "symbol": "BNBUSD"
+  },
+  {
+    "symbol": "BCHUSD"
+  },
+  {
     "symbol": "UNIUSD"
   },
   {
@@ -292,11 +298,5 @@
   },
   {
     "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "AAVEUSD"
   }
 ]
