@@ -1,5 +1,8 @@
 [
   {
+    "symbol": "XLMUSD"
+  },
+  {
     "symbol": "AAVEUSD"
   },
   {
@@ -295,8 +298,5 @@
   },
   {
     "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "ETHUSD"
   }
 ]
