@@ -1,5 +1,23 @@
 [
   {
+    "symbol": "HBARUSD"
+  },
+  {
+    "symbol": "GBPUSD"
+  },
+  {
+    "symbol": "CADJPY"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
     "symbol": "SUIUSD"
   },
   {
@@ -280,23 +298,5 @@
   },
   {
     "symbol": "AUDUSD"
-  },
-  {
-    "symbol": "CADJPY"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "USDJPY"
-  },
-  {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "BCHUSD"
   }
 ]
