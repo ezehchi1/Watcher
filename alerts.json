@@ -1,5 +1,11 @@
 [
   {
+    "symbol": "SOLUSD"
+  },
+  {
+    "symbol": "DOGEUSD"
+  },
+  {
     "symbol": "AAVEUSD"
   },
   {
@@ -292,11 +298,5 @@
   },
   {
     "symbol": "XLMUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "LTCUSD"
   }
 ]
