@@ -1,5 +1,11 @@
 [
   {
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "SOLUSD"
+  },
+  {
     "symbol": "HBARUSD"
   },
   {
@@ -292,11 +298,5 @@
   },
   {
     "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "SOLUSD"
   }
 ]
