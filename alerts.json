@@ -1,5 +1,8 @@
 [
   {
+    "symbol": "DOTUSD"
+  },
+  {
     "symbol": "UNIUSD"
   },
   {
@@ -295,8 +298,5 @@
   },
   {
     "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "LTCUSD"
   }
 ]
