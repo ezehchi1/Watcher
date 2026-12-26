@@ -1,5 +1,11 @@
 [
   {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "SOLUSD"
+  },
+  {
     "symbol": "BNBUSD"
   },
   {
@@ -292,11 +298,5 @@
   },
   {
     "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "BNBUSD"
-  },
-  {
-    "symbol": "BTCUSD"
   }
 ]
