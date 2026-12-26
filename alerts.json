@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "SHIBUSD"
+  },
+  {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "HBARUSD"
+  },
+  {
     "symbol": "BTCUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "BNBUSD"
-  },
-  {
-    "symbol": "AAVEUSD"
   }
 ]
