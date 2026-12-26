@@ -1,5 +1,8 @@
 [
   {
+    "symbol": "LTCUSD"
+  },
+  {
     "symbol": "BCHUSD"
   },
   {
@@ -295,8 +298,5 @@
   },
   {
     "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "SOLUSD"
   }
 ]
