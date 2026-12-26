@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "ADAUSD"
+  },
+  {
+    "symbol": "SUIUSD"
+  },
+  {
     "symbol": "HBARUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "AAVEUSD"
-  },
-  {
-    "symbol": "SUIUSD"
   }
 ]
