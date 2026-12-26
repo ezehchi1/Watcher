@@ -3,6 +3,9 @@
     "symbol": "LTCUSD"
   },
   {
+    "symbol": "LTCUSD"
+  },
+  {
     "symbol": "HBARUSD"
   },
   {
@@ -295,8 +298,5 @@
   },
   {
     "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "LTCUSD"
   }
 ]
