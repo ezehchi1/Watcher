@@ -1,5 +1,8 @@
 [
   {
+    "symbol": "LINKUSD"
+  },
+  {
     "symbol": "UNIUSD"
   },
   {
@@ -295,8 +298,5 @@
   },
   {
     "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "UNIUSD"
   }
 ]
