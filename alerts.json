@@ -1,5 +1,17 @@
 [
   {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "LINKUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
     "symbol": "HBARUSD"
   },
   {
@@ -286,17 +298,5 @@
   },
   {
     "symbol": "AAVEUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "ADAUSD"
   }
 ]
