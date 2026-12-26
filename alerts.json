@@ -1,5 +1,17 @@
 [
   {
+    "symbol": "HBARUSD"
+  },
+  {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "SOLUSD"
+  },
+  {
+    "symbol": "AAVEUSD"
+  },
+  {
     "symbol": "SUIUSD"
   },
   {
@@ -286,17 +298,5 @@
   },
   {
     "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "HBARUSD"
-  },
-  {
-    "symbol": "HBARUSD"
   }
 ]
