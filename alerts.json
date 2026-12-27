@@ -3,6 +3,15 @@
     "symbol": "UNIUSD"
   },
   {
+    "symbol": "HBARUSD"
+  },
+  {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "UNIUSD"
+  },
+  {
     "symbol": "SOLUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "XRPUSD"
   }
 ]
