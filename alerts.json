@@ -1,5 +1,23 @@
 [
   {
+    "symbol": "AAVEUSD"
+  },
+  {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "DOGEUSD"
+  },
+  {
+    "symbol": "BNBUSD"
+  },
+  {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "TRXUSD"
+  },
+  {
     "symbol": "UNIUSD"
   },
   {
@@ -280,23 +298,5 @@
   },
   {
     "symbol": "PEPEUSD"
-  },
-  {
-    "symbol": "AAVEUSD"
-  },
-  {
-    "symbol": "BCHUSD"
-  },
-  {
-    "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "ADAUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "HBARUSD"
   }
 ]
