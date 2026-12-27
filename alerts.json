@@ -1,5 +1,8 @@
 [
   {
+    "symbol": "LTCUSD"
+  },
+  {
     "symbol": "AVAXUSD"
   },
   {
@@ -295,8 +298,5 @@
   },
   {
     "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "SOLUSD"
   }
 ]
