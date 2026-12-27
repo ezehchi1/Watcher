@@ -1,5 +1,11 @@
 [
   {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "AAVEUSD"
+  },
+  {
     "symbol": "AAVEUSD"
   },
   {
@@ -292,11 +298,5 @@
   },
   {
     "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "HBARUSD"
   }
 ]
