@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "DOGEUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
     "symbol": "UNIUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "HBARUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
   }
 ]
