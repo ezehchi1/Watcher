@@ -1,5 +1,17 @@
 [
   {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "LINKUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
     "symbol": "XRPUSD"
   },
   {
@@ -286,17 +298,5 @@
   },
   {
     "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "AAVEUSD"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "SUIUSD"
   }
 ]
