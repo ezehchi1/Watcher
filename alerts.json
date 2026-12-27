@@ -1,5 +1,11 @@
 [
   {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
     "symbol": "HBARUSD"
   },
   {
@@ -292,11 +298,5 @@
   },
   {
     "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "ETHUSD"
   }
 ]
