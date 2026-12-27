@@ -3,6 +3,9 @@
     "symbol": "BTCUSD"
   },
   {
+    "symbol": "BTCUSD"
+  },
+  {
     "symbol": "HBARUSD"
   },
   {
@@ -295,8 +298,5 @@
   },
   {
     "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "SOLUSD"
   }
 ]
