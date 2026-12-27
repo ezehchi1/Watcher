@@ -1,5 +1,23 @@
 [
   {
+    "symbol": "BCHUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "HBARUSD"
+  },
+  {
+    "symbol": "DOGEUSD"
+  },
+  {
     "symbol": "DOGEUSD"
   },
   {
@@ -280,23 +298,5 @@
   },
   {
     "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "AAVEUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "ETHUSD"
   }
 ]
