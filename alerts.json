@@ -3,6 +3,15 @@
     "symbol": "HBARUSD"
   },
   {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "DOGEUSD"
+  },
+  {
+    "symbol": "HBARUSD"
+  },
+  {
     "symbol": "ETHUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "HBARUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "SUIUSD"
   }
 ]
