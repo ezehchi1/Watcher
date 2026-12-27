@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "SHIBUSD"
+  },
+  {
+    "symbol": "ADAUSD"
+  },
+  {
+    "symbol": "DOGEUSD"
+  },
+  {
     "symbol": "BCHUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "ADAUSD"
-  },
-  {
-    "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "BTCUSD"
   }
 ]
