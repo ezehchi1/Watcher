@@ -3,6 +3,12 @@
     "symbol": "UNIUSD"
   },
   {
+    "symbol": "AAVEUSD"
+  },
+  {
+    "symbol": "UNIUSD"
+  },
+  {
     "symbol": "PEPEUSD"
   },
   {
@@ -292,11 +298,5 @@
   },
   {
     "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "HBARUSD"
-  },
-  {
-    "symbol": "UNIUSD"
   }
 ]
