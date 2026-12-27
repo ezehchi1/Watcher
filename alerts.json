@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "DOGEUSD"
+  },
+  {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "XRPUSD"
+  },
+  {
     "symbol": "AAVEUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "LINKUSD"
   }
 ]
