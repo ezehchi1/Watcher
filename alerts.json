@@ -1,5 +1,20 @@
 [
   {
+    "symbol": "PEPEUSD"
+  },
+  {
+    "symbol": "HBARUSD"
+  },
+  {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
     "symbol": "LTCUSD"
   },
   {
@@ -283,20 +298,5 @@
   },
   {
     "symbol": "HBARUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "AAVEUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "BNBUSD"
   }
 ]
