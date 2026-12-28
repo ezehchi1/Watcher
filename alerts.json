@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "USDCAD"
+  },
+  {
+    "symbol": "GBPUSD"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
     "symbol": "UNIUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "SUIUSD"
-  },
-  {
-    "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "TRXUSD"
   }
 ]
