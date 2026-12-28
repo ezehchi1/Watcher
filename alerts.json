@@ -1,5 +1,23 @@
 [
   {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
+    "symbol": "GBPJPY"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "CADJPY"
+  },
+  {
     "symbol": "AVAXUSD"
   },
   {
@@ -280,23 +298,5 @@
   },
   {
     "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "USDJPY"
-  },
-  {
-    "symbol": "CADJPY"
-  },
-  {
-    "symbol": "USDCAD"
-  },
-  {
-    "symbol": "AUDJPY"
   }
 ]
