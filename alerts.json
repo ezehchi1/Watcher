@@ -1,5 +1,32 @@
 [
   {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "XLMUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "AUDJPY"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
+    "symbol": "USDCAD"
+  },
+  {
     "symbol": "PEPEUSD"
   },
   {
@@ -271,32 +298,5 @@
   },
   {
     "symbol": "USDCHF"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "CADJPY"
-  },
-  {
-    "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "USDCAD"
-  },
-  {
-    "symbol": "EURAUD"
-  },
-  {
-    "symbol": "USDJPY"
-  },
-  {
-    "symbol": "HBARUSD"
-  },
-  {
-    "symbol": "AUDCAD"
-  },
-  {
-    "symbol": "EURJPY"
   }
 ]
