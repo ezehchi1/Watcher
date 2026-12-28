@@ -1,5 +1,17 @@
 [
   {
+    "symbol": "HBARUSD"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
     "symbol": "BCHUSD"
   },
   {
@@ -286,17 +298,5 @@
   },
   {
     "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "EURAUD"
-  },
-  {
-    "symbol": "UNIUSD"
   }
 ]
