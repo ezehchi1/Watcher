@@ -1,5 +1,20 @@
 [
   {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "TRXUSD"
+  },
+  {
+    "symbol": "LINKUSD"
+  },
+  {
+    "symbol": "BNBUSD"
+  },
+  {
+    "symbol": "AUDJPY"
+  },
+  {
     "symbol": "HBARUSD"
   },
   {
@@ -283,20 +298,5 @@
   },
   {
     "symbol": "TRXUSD"
-  },
-  {
-    "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "CADJPY"
-  },
-  {
-    "symbol": "USDCAD"
-  },
-  {
-    "symbol": "USDCHF"
   }
 ]
