@@ -1,5 +1,17 @@
 [
   {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "HBARUSD"
+  },
+  {
+    "symbol": "ADAUSD"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
     "symbol": "LTCUSD"
   },
   {
@@ -286,17 +298,5 @@
   },
   {
     "symbol": "HBARUSD"
-  },
-  {
-    "symbol": "SUIUSD"
-  },
-  {
-    "symbol": "XLMUSD"
-  },
-  {
-    "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
   }
 ]
