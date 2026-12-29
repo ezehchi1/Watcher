@@ -1,5 +1,20 @@
 [
   {
+    "symbol": "AAVEUSD"
+  },
+  {
+    "symbol": "TRXUSD"
+  },
+  {
+    "symbol": "ADAUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
+    "symbol": "USDJPY"
+  },
+  {
     "symbol": "XLMUSD"
   },
   {
@@ -283,20 +298,5 @@
   },
   {
     "symbol": "AUDCAD"
-  },
-  {
-    "symbol": "DOTUSD"
-  },
-  {
-    "symbol": "XLMUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "EURUSD"
-  },
-  {
-    "symbol": "USDJPY"
   }
 ]
