@@ -1,5 +1,20 @@
 [
   {
+    "symbol": "XLMUSD"
+  },
+  {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "LINKUSD"
+  },
+  {
+    "symbol": "USDJPY"
+  },
+  {
     "symbol": "AVAXUSD"
   },
   {
@@ -283,20 +298,5 @@
   },
   {
     "symbol": "USDJPY"
-  },
-  {
-    "symbol": "US100"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "AAVEUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "HBARUSD"
   }
 ]
