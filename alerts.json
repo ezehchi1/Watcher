@@ -1,5 +1,20 @@
 [
   {
+    "symbol": "LINKUSD"
+  },
+  {
+    "symbol": "DOGEUSD"
+  },
+  {
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "AUDUSD"
+  },
+  {
     "symbol": "UNIUSD"
   },
   {
@@ -283,20 +298,5 @@
   },
   {
     "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "USDJPY"
-  },
-  {
-    "symbol": "EURJPY"
   }
 ]
