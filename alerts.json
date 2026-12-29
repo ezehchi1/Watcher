@@ -1,5 +1,26 @@
 [
   {
+    "symbol": "DOTUSD"
+  },
+  {
+    "symbol": "XLMUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "EURUSD"
+  },
+  {
+    "symbol": "USDJPY"
+  },
+  {
+    "symbol": "US100"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
     "symbol": "AAVEUSD"
   },
   {
@@ -277,26 +298,5 @@
   },
   {
     "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "EURAUD"
-  },
-  {
-    "symbol": "AAVEUSD"
-  },
-  {
-    "symbol": "SUIUSD"
-  },
-  {
-    "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "AUDUSD"
   }
 ]
