@@ -1,5 +1,20 @@
 [
   {
+    "symbol": "XLMUSD"
+  },
+  {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
+    "symbol": "CADJPY"
+  },
+  {
     "symbol": "DOTUSD"
   },
   {
@@ -283,20 +298,5 @@
   },
   {
     "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "US100"
-  },
-  {
-    "symbol": "CADJPY"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "AUDCAD"
-  },
-  {
-    "symbol": "GBPAUD"
   }
 ]
