@@ -1,5 +1,29 @@
 [
   {
+    "symbol": "DOTUSD"
+  },
+  {
+    "symbol": "AAVEUSD"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
+    "symbol": "GBPUSD"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
+    "symbol": "USDCAD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
     "symbol": "UNIUSD"
   },
   {
@@ -274,29 +298,5 @@
   },
   {
     "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "EURCAD"
-  },
-  {
-    "symbol": "USDJPY"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "USDCAD"
-  },
-  {
-    "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "XRPUSD"
   }
 ]
