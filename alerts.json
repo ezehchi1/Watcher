@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "TRXUSD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "GBPUSD"
+  },
+  {
     "symbol": "AAVEUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "BNBUSD"
-  },
-  {
-    "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "ETHUSD"
   }
 ]
