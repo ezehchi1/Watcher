@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "ADAUSD"
+  },
+  {
+    "symbol": "AUDCAD"
+  },
+  {
     "symbol": "PEPEUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "AUDCAD"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "EURAUD"
   }
 ]
