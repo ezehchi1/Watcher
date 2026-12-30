@@ -1,5 +1,14 @@
 [
   {
+    "symbol": "AAVEUSD"
+  },
+  {
+    "symbol": "EURJPY"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
     "symbol": "DOTUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "USDCHF"
-  },
-  {
-    "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "EURAUD"
   }
 ]
