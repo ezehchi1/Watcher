@@ -3,6 +3,27 @@
     "symbol": "PEPEUSD"
   },
   {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "ADAUSD"
+  },
+  {
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "USDCHF"
+  },
+  {
+    "symbol": "PEPEUSD"
+  },
+  {
     "symbol": "AAVEUSD"
   },
   {
@@ -274,27 +295,6 @@
   },
   {
     "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "EURAUD"
-  },
-  {
-    "symbol": "AUDJPY"
-  },
-  {
-    "symbol": "AUDUSD"
-  },
-  {
-    "symbol": "USDJPY"
-  },
-  {
-    "symbol": "EURJPY"
-  },
-  {
-    "symbol": "EURCAD"
-  },
-  {
-    "symbol": "AUDJPY"
   },
   {
     "symbol": "EURAUD"
