@@ -1,5 +1,11 @@
 [
   {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "USDJPY"
+  },
+  {
     "symbol": "AUDUSD"
   },
   {
@@ -292,11 +298,5 @@
   },
   {
     "symbol": "EURJPY"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "CADJPY"
   }
 ]
