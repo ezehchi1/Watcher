@@ -1,5 +1,11 @@
 [
   {
+    "symbol": "HBARUSD"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
     "symbol": "UNIUSD"
   },
   {
@@ -292,11 +298,5 @@
   },
   {
     "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "GBPJPY"
-  },
-  {
-    "symbol": "CADJPY"
   }
 ]
