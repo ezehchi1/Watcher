@@ -1,5 +1,23 @@
 [
   {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
+    "symbol": "AVAXUSD"
+  },
+  {
+    "symbol": "CADJPY"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
     "symbol": "HBARUSD"
   },
   {
@@ -280,23 +298,5 @@
   },
   {
     "symbol": "BNBUSD"
-  },
-  {
-    "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "EURCAD"
-  },
-  {
-    "symbol": "CADJPY"
-  },
-  {
-    "symbol": "ADAUSD"
-  },
-  {
-    "symbol": "BCHUSD"
-  },
-  {
-    "symbol": "HBARUSD"
   }
 ]
