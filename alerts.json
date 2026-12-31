@@ -3,6 +3,18 @@
     "symbol": "LTCUSD"
   },
   {
+    "symbol": "AAVEUSD"
+  },
+  {
+    "symbol": "GBPAUD"
+  },
+  {
+    "symbol": "GBPJPY"
+  },
+  {
+    "symbol": "LTCUSD"
+  },
+  {
     "symbol": "AUDUSD"
   },
   {
@@ -286,17 +298,5 @@
   },
   {
     "symbol": "BNBUSD"
-  },
-  {
-    "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "EURCAD"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "TRXUSD"
   }
 ]
