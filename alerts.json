@@ -1,5 +1,23 @@
 [
   {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
+    "symbol": "USDJPY"
+  },
+  {
+    "symbol": "EURCAD"
+  },
+  {
+    "symbol": "US100"
+  },
+  {
     "symbol": "XRPUSD"
   },
   {
@@ -277,24 +295,6 @@
   },
   {
     "symbol": "GBPAUD"
-  },
-  {
-    "symbol": "EURCAD"
-  },
-  {
-    "symbol": "HBARUSD"
-  },
-  {
-    "symbol": "DOTUSD"
-  },
-  {
-    "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "USDCAD"
   },
   {
     "symbol": "EURCAD"
