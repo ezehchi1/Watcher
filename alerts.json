@@ -3,6 +3,15 @@
     "symbol": "SUIUSD"
   },
   {
+    "symbol": "DOGEUSD"
+  },
+  {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "SUIUSD"
+  },
+  {
     "symbol": "BCHUSD"
   },
   {
@@ -289,14 +298,5 @@
   },
   {
     "symbol": "HBARUSD"
-  },
-  {
-    "symbol": "SUIUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "BCHUSD"
   }
 ]
