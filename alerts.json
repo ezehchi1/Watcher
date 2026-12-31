@@ -1,5 +1,20 @@
 [
   {
+    "symbol": "UNIUSD"
+  },
+  {
+    "symbol": "LTCUSD"
+  },
+  {
+    "symbol": "EURAUD"
+  },
+  {
+    "symbol": "AUDJPY"
+  },
+  {
+    "symbol": "USDCAD"
+  },
+  {
     "symbol": "ETHUSD"
   },
   {
@@ -283,20 +298,5 @@
   },
   {
     "symbol": "CADJPY"
-  },
-  {
-    "symbol": "USDJPY"
-  },
-  {
-    "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "ADAUSD"
-  },
-  {
-    "symbol": "DOGEUSD"
-  },
-  {
-    "symbol": "BNBUSD"
   }
 ]
