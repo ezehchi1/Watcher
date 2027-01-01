@@ -13,10 +13,14 @@ CONFIG_PATH = "config.json"
 STATE_PATH = "state.json"
 LOG_PATH = "alerts.json"
 MAX_LOGS = 100
-TIMEFRAME = "5m"
+DEFAULT_TIMEFRAME = "5m"
+SUPPORTED_TIMEFRAMES = {
+    "5m": 5 * 60,
+    "15m": 15 * 60,
+    "1h": 60 * 60,
+}
 POLL_INTERVAL_SECONDS = 5 * 60
 CATCHUP_CANDLE_LIMIT = 1000
-MAX_ALERT_AGE_SECONDS = 5 * 60
 
 BINANCE_SYMBOLS = {
     "BTCUSD": "BTCUSDT",
@@ -63,20 +67,27 @@ YAHOO_SYMBOLS = {
 }
 
 
-def fetch_klines(symbol: str, interval: str = TIMEFRAME, limit: int = 40):
-    if interval != TIMEFRAME:
-        raise ValueError(f"Only {TIMEFRAME} candles are supported")
+def fetch_klines(symbol: str, interval: str = DEFAULT_TIMEFRAME, limit: int = 40):
+    if interval not in SUPPORTED_TIMEFRAMES:
+        raise ValueError(
+            f"Unsupported timeframe: {interval}; "
+            f"choose from {', '.join(SUPPORTED_TIMEFRAMES)}"
+        )
     if symbol in BINANCE_SYMBOLS:
-        return fetch_binance_klines(BINANCE_SYMBOLS[symbol], limit)
+        return fetch_binance_klines(BINANCE_SYMBOLS[symbol], limit, interval)
     if symbol in YAHOO_SYMBOLS:
-        return fetch_yahoo_klines(YAHOO_SYMBOLS[symbol], limit)
+        return fetch_yahoo_klines(YAHOO_SYMBOLS[symbol], limit, interval)
     raise ValueError(f"Unsupported watchlist symbol: {symbol}")
 
 
-def fetch_binance_klines(market_symbol: str, limit: int):
+def fetch_binance_klines(
+    market_symbol: str,
+    limit: int,
+    interval: str = DEFAULT_TIMEFRAME,
+):
     url = (
         "https://data-api.binance.vision/api/v3/klines"
-        f"?symbol={market_symbol}&interval={TIMEFRAME}&limit={limit}"
+        f"?symbol={market_symbol}&interval={interval}&limit={limit}"
     )
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=15) as resp:
@@ -96,11 +107,17 @@ def fetch_binance_klines(market_symbol: str, limit: int):
     ]
 
 
-def fetch_yahoo_klines(market_symbol: str, limit: int):
+def fetch_yahoo_klines(
+    market_symbol: str,
+    limit: int,
+    interval: str = DEFAULT_TIMEFRAME,
+):
+    interval_seconds = SUPPORTED_TIMEFRAMES[interval]
+    range_period = "5d" if interval == "5m" else "1mo"
     encoded_symbol = url_quote(market_symbol, safe="=")
     url = (
         f"https://query1.finance.yahoo.com/v8/finance/chart/{encoded_symbol}"
-        f"?range=5d&interval={TIMEFRAME}"
+        f"?range={range_period}&interval={interval}"
     )
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=15) as resp:
@@ -118,14 +135,14 @@ def fetch_yahoo_klines(market_symbol: str, limit: int):
     now = int(datetime.now(timezone.utc).timestamp())
     candles = []
     for idx, timestamp in enumerate(timestamps):
-        if timestamp + 300 > now:
+        if timestamp + interval_seconds > now:
             continue
         values = (quote["open"][idx], quote["high"][idx], quote["low"][idx], quote["close"][idx])
         if any(value is None for value in values):
             continue
         candles.append({
             "open_time": timestamp * 1000,
-            "close_time": (timestamp + 300) * 1000,
+            "close_time": (timestamp + interval_seconds) * 1000,
             "open": float(values[0]),
             "high": float(values[1]),
             "low": float(values[2]),
@@ -247,14 +264,16 @@ def send_push(topic: str, title: str, message: str, priority: str = "high"):
 
 def send_signal_notifications(topic: str, alert: dict) -> bool:
     symbol = alert["symbol"]
+    timeframe = alert.get("timeframe", DEFAULT_TIMEFRAME)
     direction = alert["direction"]
     setup_completed = alert["setup_completed"]
+    pair_timeframe = f"{symbol} {direction} ({timeframe})"
     messages = (
         ("high_sent", "Got it", "Got it", "high"),
         (
             "low_sent",
-            f"{symbol} {direction}",
-            f"{symbol} {direction}\nSetup completed: {setup_completed}",
+            pair_timeframe,
+            f"{pair_timeframe}\nSetup completed: {setup_completed}",
             "low",
         ),
     )
@@ -282,10 +301,14 @@ def save_json(path, data):
         json.dump(data, f, indent=2)
 
 
-def process_pair(symbol, config, previous_id, pending_alerts, topic):
-    key = f"{symbol}_{TIMEFRAME}"
+def process_pair(symbol, timeframe, config, previous_id, pending_alerts, topic):
+    key = f"{symbol}_{timeframe}"
     try:
-        candles = fetch_klines(symbol, limit=CATCHUP_CANDLE_LIMIT)
+        candles = fetch_klines(
+            symbol,
+            interval=timeframe,
+            limit=CATCHUP_CANDLE_LIMIT,
+        )
     except Exception as e:
         return {
             "symbol": symbol,
@@ -302,8 +325,8 @@ def process_pair(symbol, config, previous_id, pending_alerts, topic):
     last_open_time = candles[-1]["open_time"]
     latest_close_time = candles[-1]["close_time"]
     age_seconds = time.time() - latest_close_time / 1000
-    latest_is_fresh = 0 <= age_seconds <= MAX_ALERT_AGE_SECONDS
-    latest_alert_id = f"{symbol}_{last_open_time}"
+    latest_is_fresh = 0 <= age_seconds <= SUPPORTED_TIMEFRAMES[timeframe]
+    latest_alert_id = f"{symbol}_{timeframe}_{last_open_time}"
     cursor_to_save = str(last_open_time)
 
     for alert in pending_alerts[:]:
@@ -390,6 +413,7 @@ def process_pair(symbol, config, previous_id, pending_alerts, topic):
             alert = {
                 "id": latest_alert_id,
                 "symbol": symbol,
+                "timeframe": timeframe,
                 "direction": direction,
                 "setup_completed": setup_completed,
                 "high_sent": False,
@@ -402,10 +426,25 @@ def process_pair(symbol, config, previous_id, pending_alerts, topic):
 
     return {
         "symbol": symbol,
+        "timeframe": timeframe,
         "cursor": cursor_to_save,
         "new_alerts": new_alerts,
         "pending_alerts": pending_alerts,
     }
+
+
+def process_symbol(symbol, timeframes, config, cursors, pending_by_timeframe, topic):
+    return [
+        process_pair(
+            symbol,
+            timeframe,
+            config,
+            cursors.get(timeframe),
+            pending_by_timeframe.get(timeframe, []),
+            topic,
+        )
+        for timeframe in timeframes
+    ]
 
 
 def main():
@@ -414,9 +453,26 @@ def main():
     logs = load_json(LOG_PATH, [])
 
     topic = config["ntfy_topic"]
-    pending_by_symbol = {}
+    timeframes = config.get("timeframes", [DEFAULT_TIMEFRAME])
+    unsupported_timeframes = set(timeframes) - set(SUPPORTED_TIMEFRAMES)
+    if unsupported_timeframes:
+        raise ValueError(f"Unsupported timeframes: {sorted(unsupported_timeframes)}")
+    pending_by_symbol_timeframe = {}
     for alert in state.get("_pending_alerts", []):
-        pending_by_symbol.setdefault(alert["symbol"], []).append(alert)
+        timeframe = alert.get("timeframe", DEFAULT_TIMEFRAME)
+        if (
+            alert["symbol"] not in config["watchlist"]
+            or timeframe not in timeframes
+        ):
+            print(
+                f"Discarding pending alert for unconfigured "
+                f"{alert['symbol']}_{timeframe}",
+                flush=True,
+            )
+            continue
+        pending_by_symbol_timeframe.setdefault(
+            (alert["symbol"], timeframe), []
+        ).append(alert)
 
     with ExitStack() as executor_stack:
         pair_executors = {
@@ -427,11 +483,20 @@ def main():
         }
         futures = {
             pair_executors[symbol].submit(
-                process_pair,
+                process_symbol,
                 symbol,
+                timeframes,
                 config,
-                state.get(f"{symbol}_{TIMEFRAME}"),
-                pending_by_symbol.get(symbol, []),
+                {
+                    timeframe: state.get(f"{symbol}_{timeframe}")
+                    for timeframe in timeframes
+                },
+                {
+                    timeframe: pending_by_symbol_timeframe.get(
+                        (symbol, timeframe), []
+                    )
+                    for timeframe in timeframes
+                },
                 topic,
             ): symbol
             for symbol in config["watchlist"]
@@ -439,32 +504,35 @@ def main():
 
         for future in as_completed(futures):
             symbol = futures[future]
-            key = f"{symbol}_{TIMEFRAME}"
             try:
-                result = future.result()
+                results = future.result()
             except Exception as e:
-                print(f"Error processing {key}: {e}", flush=True)
+                print(f"Error processing {symbol}: {e}", flush=True)
                 continue
 
-            if result.get("error"):
-                print(result["error"], flush=True)
-            if "cursor" in result:
-                state[key] = result["cursor"]
+            for result in results:
+                timeframe = result["timeframe"]
+                if result.get("error"):
+                    print(result["error"], flush=True)
+                if "cursor" in result:
+                    state[f"{symbol}_{timeframe}"] = result["cursor"]
 
-            if result.get("new_alerts"):
-                logs = result["new_alerts"] + logs
-                logs = logs[:MAX_LOGS]
-                save_json(LOG_PATH, logs)
+                if result.get("new_alerts"):
+                    logs = result["new_alerts"] + logs
+                    logs = logs[:MAX_LOGS]
+                    save_json(LOG_PATH, logs)
 
-            pending_by_symbol[symbol] = result["pending_alerts"]
-            state["_pending_alerts"] = [
-                alert
-                for symbol_alerts in pending_by_symbol.values()
-                for alert in symbol_alerts
-            ]
-            if not state["_pending_alerts"]:
-                state.pop("_pending_alerts", None)
-            save_json(STATE_PATH, state)
+                pending_by_symbol_timeframe[(symbol, timeframe)] = result[
+                    "pending_alerts"
+                ]
+                state["_pending_alerts"] = [
+                    alert
+                    for alerts in pending_by_symbol_timeframe.values()
+                    for alert in alerts
+                ]
+                if not state["_pending_alerts"]:
+                    state.pop("_pending_alerts", None)
+                save_json(STATE_PATH, state)
 
 
 def run_forever():

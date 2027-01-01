@@ -87,9 +87,62 @@ class WatcherTests(unittest.TestCase):
         self.assertIn("AUDJPY=X", request.full_url)
         self.assertIn("interval=5m", request.full_url)
 
-    def test_only_five_minute_candles_are_supported(self):
-        with self.assertRaisesRegex(ValueError, "Only 5m candles"):
-            watcher.fetch_klines("ETHUSD", interval="15m")
+    def test_binance_fetch_uses_requested_timeframe(self):
+        raw = [
+            [1000, "10", "12", "9", "11", "100", 1060],
+            [2000, "11", "13", "10", "12", "100", 2060],
+        ]
+        response = unittest.mock.Mock()
+        response.read.return_value = json.dumps(raw).encode()
+        response.__enter__ = lambda self: self
+        response.__exit__ = lambda *args: None
+
+        for timeframe in ("15m", "1h"):
+            with self.subTest(timeframe=timeframe), patch(
+                "watcher.urllib.request.urlopen",
+                return_value=response,
+            ) as urlopen:
+                watcher.fetch_klines("ETHUSD", interval=timeframe, limit=2)
+                self.assertIn(f"interval={timeframe}", urlopen.call_args.args[0].full_url)
+
+    def test_yahoo_hourly_candle_close_time_uses_one_hour(self):
+        now = int(watcher.datetime.now(watcher.timezone.utc).timestamp())
+        last_candle = now - now % 3600
+        payload = {
+            "chart": {
+                "result": [{
+                    "timestamp": [last_candle - 7200, last_candle - 3600, last_candle],
+                    "indicators": {
+                        "quote": [{
+                            "open": [1.0, 2.0, 3.0],
+                            "high": [1.5, 2.5, 3.5],
+                            "low": [0.5, 1.5, 2.5],
+                            "close": [1.2, 2.2, 3.2],
+                        }]
+                    },
+                }],
+                "error": None,
+            }
+        }
+        response = unittest.mock.Mock()
+        response.read.return_value = json.dumps(payload).encode()
+        response.__enter__ = lambda self: self
+        response.__exit__ = lambda *args: None
+
+        with patch("watcher.urllib.request.urlopen", return_value=response) as urlopen:
+            result = watcher.fetch_klines("AUDJPY", interval="1h", limit=2)
+
+        self.assertEqual(result[-1]["open_time"], (last_candle - 3600) * 1000)
+        self.assertEqual(result[-1]["close_time"], last_candle * 1000)
+        self.assertIn("interval=1h", urlopen.call_args.args[0].full_url)
+
+    def test_supported_timeframes_are_available(self):
+        self.assertEqual(
+            watcher.SUPPORTED_TIMEFRAMES,
+            {"5m": 300, "15m": 900, "1h": 3600},
+        )
+        with self.assertRaisesRegex(ValueError, "Unsupported timeframe"):
+            watcher.fetch_klines("ETHUSD", interval="4h")
 
     def test_run_forever_waits_for_next_five_minute_boundary(self):
         with (
@@ -111,9 +164,20 @@ class WatcherTests(unittest.TestCase):
             "BTCUSD", "EURUSD", "GBPUSD", "USDJPY", "US100", "AUDUSD", "GBPJPY",
         }
 
-        self.assertNotIn("timeframes", config)
+        self.assertEqual(config["timeframes"], ["5m", "15m", "1h"])
         self.assertEqual(len(config["watchlist"]), len(set(config["watchlist"])))
+        expected_symbols = {
+            "AUDJPY", "ETHUSD", "CADJPY", "USDCAD", "AUDCAD", "EURAUD",
+            "XAGUSD", "GBPAUD", "USDCHF", "EURCAD", "EURJPY", "XAUUSD",
+            "BTCUSD", "EURUSD", "GBPUSD", "USDJPY", "US100", "AUDUSD",
+            "GBPJPY", "XRPUSD", "TONUSD", "SUIUSD",
+        }
+        self.assertEqual(set(config["watchlist"]), expected_symbols)
         self.assertTrue(expected_image_symbols.issubset(config["watchlist"]))
+        self.assertEqual(
+            set(config["watchlist"]) & set(watcher.BINANCE_SYMBOLS),
+            {"ETHUSD", "XRPUSD", "TONUSD", "BTCUSD", "SUIUSD"},
+        )
         self.assertTrue(
             set(config["watchlist"]).issubset(
                 set(watcher.BINANCE_SYMBOLS) | set(watcher.YAHOO_SYMBOLS)
@@ -121,6 +185,58 @@ class WatcherTests(unittest.TestCase):
         )
         self.assertEqual(watcher.YAHOO_SYMBOLS["XAGUSD"], "SI=F")
         self.assertEqual(watcher.YAHOO_SYMBOLS["XAUUSD"], "GC=F")
+
+    def test_main_discards_pending_alerts_for_removed_pairs(self):
+        config = {
+            "watchlist": ["ETHUSD"],
+            "timeframes": ["5m", "15m", "1h"],
+            "pattern1": {"enabled": False},
+            "pattern2": {"enabled": False},
+            "ntfy_topic": "test-topic",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            config_path = os.path.join(directory, "config.json")
+            state_path = os.path.join(directory, "state.json")
+            log_path = os.path.join(directory, "alerts.json")
+            for path, data in (
+                (config_path, config),
+                (
+                    state_path,
+                    {
+                        "_pending_alerts": [
+                            {
+                                "id": "DOGEUSD_5m_123",
+                                "symbol": "DOGEUSD",
+                                "timeframe": "5m",
+                                "direction": "BULL",
+                                "setup_completed": "test",
+                                "high_sent": False,
+                                "low_sent": False,
+                            }
+                        ]
+                    },
+                ),
+                (log_path, []),
+            ):
+                with open(path, "w") as file:
+                    json.dump(data, file)
+
+            with (
+                patch.object(watcher, "CONFIG_PATH", config_path),
+                patch.object(watcher, "STATE_PATH", state_path),
+                patch.object(watcher, "LOG_PATH", log_path),
+                patch.object(
+                    watcher,
+                    "fetch_klines",
+                    return_value=[candle(100, 10, 10, 10, 10)],
+                ),
+            ):
+                watcher.main()
+
+            with open(state_path) as file:
+                state = json.load(file)
+
+        self.assertNotIn("_pending_alerts", state)
 
     def test_pattern_1_detects_body_breaks_without_using_wicks(self):
         bullish = [candle(1, 12, 30, 1, 10), candle(2, 10, 14, 9, 13)]
@@ -216,8 +332,8 @@ class WatcherTests(unittest.TestCase):
                 send_push.call_args_list[1].kwargs,
                 {
                     "topic": "test-topic",
-                    "title": "ETHUSD BULL",
-                    "message": "ETHUSD BULL\nSetup completed: 1970-01-01 01:01:00 WAT",
+                    "title": "ETHUSD BULL (5m)",
+                    "message": "ETHUSD BULL (5m)\nSetup completed: 1970-01-01 01:01:00 WAT",
                     "priority": "low",
                 },
             )
@@ -231,7 +347,8 @@ class WatcherTests(unittest.TestCase):
         }
         barrier = threading.Barrier(2)
 
-        def fetch(_symbol, limit):
+        def fetch(_symbol, interval, limit):
+            self.assertEqual(interval, "5m")
             self.assertEqual(limit, watcher.CATCHUP_CANDLE_LIMIT)
             barrier.wait(timeout=2)
             return [candle(100, 10, 10, 10, 10)]
@@ -325,7 +442,7 @@ class WatcherTests(unittest.TestCase):
                 for call in send_push.call_args_list
                 if call.kwargs["priority"] == "low"
             },
-            {"ETHUSD BEAR"},
+            {"ETHUSD BEAR (5m)"},
         )
         self.assertEqual(send_push.call_count, 2)
 
@@ -346,6 +463,7 @@ class WatcherTests(unittest.TestCase):
         ):
             result = watcher.process_pair(
                 "ETHUSD",
+                "5m",
                 config,
                 "1000",
                 [],
@@ -355,6 +473,29 @@ class WatcherTests(unittest.TestCase):
         send_push.assert_not_called()
         self.assertEqual(result["cursor"], "2000")
         self.assertEqual(result["new_alerts"], [])
+
+    def test_process_symbol_scans_each_timeframe_with_its_own_cursor(self):
+        cursors = {"5m": "500", "15m": "1500", "1h": "3600"}
+        pending = {"5m": [], "15m": [], "1h": []}
+        with patch.object(
+            watcher,
+            "process_pair",
+            side_effect=lambda symbol, timeframe, *_args: {"timeframe": timeframe},
+        ) as process_pair:
+            results = watcher.process_symbol(
+                "ETHUSD",
+                ["5m", "15m", "1h"],
+                {},
+                cursors,
+                pending,
+                "test-topic",
+            )
+
+        self.assertEqual([result["timeframe"] for result in results], ["5m", "15m", "1h"])
+        self.assertEqual(
+            [call.args[3] for call in process_pair.call_args_list],
+            ["500", "1500", "3600"],
+        )
 
     def test_main_sends_pair_notifications_independently(self):
         config = {
@@ -377,7 +518,7 @@ class WatcherTests(unittest.TestCase):
 
         def send_push(**kwargs):
             notification_barrier.wait(timeout=2)
-            if kwargs["title"] == "ETHUSD BULL":
+            if kwargs["title"] == "ETHUSD BULL (5m)":
                 raise RuntimeError("temporary ntfy failure")
 
         with tempfile.TemporaryDirectory() as directory:
@@ -402,8 +543,11 @@ class WatcherTests(unittest.TestCase):
             with open(state_path) as file:
                 state = json.load(file)
             self.assertEqual(
-                [alert["symbol"] for alert in state["_pending_alerts"]],
-                ["ETHUSD"],
+                [
+                    (alert["symbol"], alert["timeframe"])
+                    for alert in state["_pending_alerts"]
+                ],
+                [("ETHUSD", "5m")],
             )
             self.assertTrue(state["_pending_alerts"][0]["high_sent"])
             self.assertFalse(state["_pending_alerts"][0]["low_sent"])
@@ -420,6 +564,7 @@ class WatcherTests(unittest.TestCase):
         alert = {
             "id": "ETHUSD_2000",
             "symbol": "ETHUSD",
+            "timeframe": "15m",
             "direction": "BULL",
             "setup_completed": "1970-01-01 01:01:00 WAT",
             "high_sent": False,
@@ -442,8 +587,8 @@ class WatcherTests(unittest.TestCase):
 
         send_push.assert_called_once_with(
             topic="test-topic",
-            title="ETHUSD BULL",
-            message="ETHUSD BULL\nSetup completed: 1970-01-01 01:01:00 WAT",
+            title="ETHUSD BULL (15m)",
+            message="ETHUSD BULL (15m)\nSetup completed: 1970-01-01 01:01:00 WAT",
             priority="low",
         )
 
@@ -507,8 +652,8 @@ class WatcherTests(unittest.TestCase):
 
             send_push.assert_called_once_with(
                 topic="test-topic",
-                title="ETHUSD BULL",
-                message="ETHUSD BULL\nSetup completed: 1970-01-01 01:01:02 WAT",
+                title="ETHUSD BULL (5m)",
+                message="ETHUSD BULL (5m)\nSetup completed: 1970-01-01 01:01:02 WAT",
                 priority="low",
             )
             with open(state_path) as file:

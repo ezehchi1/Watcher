@@ -2,11 +2,10 @@
   "watchlist": [
     "AUDJPY", "ETHUSD", "CADJPY", "USDCAD", "AUDCAD", "EURAUD", "XAGUSD",
     "GBPAUD", "USDCHF", "EURCAD", "EURJPY", "XAUUSD", "BTCUSD", "EURUSD",
-    "GBPUSD", "USDJPY", "US100", "AUDUSD", "GBPJPY", "XRPUSD", "BNBUSD",
-    "SOLUSD", "ADAUSD", "DOGEUSD", "TRXUSD", "TONUSD", "LINKUSD", "BCHUSD",
-    "LTCUSD", "AVAXUSD", "DOTUSD", "SUIUSD", "XLMUSD", "SHIBUSD", "HBARUSD",
-    "AAVEUSD", "UNIUSD", "PEPEUSD"
+    "GBPUSD", "USDJPY", "US100", "AUDUSD", "GBPJPY", "XRPUSD", "TONUSD",
+    "SUIUSD"
   ],
+  "timeframes": ["5m", "15m", "1h"],
   "pattern1": {
     "enabled": true
   },
