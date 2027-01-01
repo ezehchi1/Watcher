@@ -1,5 +1,11 @@
 [
   {
+    "symbol": "BTCUSD"
+  },
+  {
+    "symbol": "SUIUSD"
+  },
+  {
     "symbol": "SUIUSD"
   },
   {
@@ -292,11 +298,5 @@
   },
   {
     "symbol": "XRPUSD"
-  },
-  {
-    "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "CADJPY"
   }
 ]
