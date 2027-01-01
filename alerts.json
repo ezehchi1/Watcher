@@ -6,6 +6,18 @@
     "symbol": "BTCUSD"
   },
   {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
     "symbol": "ETHUSD"
   },
   {
@@ -286,17 +298,5 @@
   },
   {
     "symbol": "AUDCAD"
-  },
-  {
-    "symbol": "SHIBUSD"
-  },
-  {
-    "symbol": "BCHUSD"
-  },
-  {
-    "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "USDCAD"
   }
 ]
