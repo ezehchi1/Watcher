@@ -3,6 +3,9 @@
     "symbol": "ETHUSD"
   },
   {
+    "symbol": "ETHUSD"
+  },
+  {
     "symbol": "BTCUSD"
   },
   {
@@ -295,8 +298,5 @@
   },
   {
     "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "XRPUSD"
   }
 ]
