@@ -238,33 +238,70 @@ class WatcherTests(unittest.TestCase):
 
         self.assertNotIn("_pending_alerts", state)
 
-    def test_pattern_1_detects_body_breaks_without_using_wicks(self):
-        bullish = [candle(1, 12, 30, 1, 10), candle(2, 10, 14, 9, 13)]
-        bearish = [candle(1, 10, 30, 1, 12), candle(2, 12, 13, 8, 9)]
-
-        self.assertEqual(watcher.check_pattern_1(bullish)[0], "P1_BULL")
-        self.assertEqual(watcher.check_pattern_1(bearish)[0], "P1_BEAR")
-
-    def test_pattern_1_allows_same_color_candles_and_only_alerts_on_break(self):
-        candles = [
-            candle(1, 12, 13, 9, 10),
-            candle(2, 10, 11, 9, 11),
-            candle(3, 11, 14, 10, 13),
+    def test_pattern_1_triggers_on_final_bull_confirmation_without_boundary_cross(self):
+        setup = [
+            candle(0, 8, 13, 7, 12),
+            candle(1, 9, 10, 8, 10),
+            candle(2, 10, 10.5, 8, 9),
+            candle(3, 9, 9.5, 7, 8),
+            candle(4, 8, 11, 7.5, 10.5),
         ]
+        self.assertEqual(watcher.check_pattern_1(setup)[0], "P1_BULL")
 
-        self.assertIsNone(watcher.check_pattern_1(candles[:2]))
-        self.assertEqual(watcher.check_pattern_1(candles)[0], "P1_BULL")
-        self.assertIsNone(
-            watcher.check_pattern_1(candles + [candle(4, 12, 14, 11, 13)])
-        )
+        before_cross = setup[:-1] + [candle(4, 8, 10, 7.5, 9.9)]
+        self.assertEqual(watcher.check_pattern_1(before_cross)[0], "P1_BULL")
+
+    def test_pattern_1_triggers_on_final_bear_confirmation_without_boundary_cross(self):
+        setup = [
+            candle(0, 12, 13, 7, 8),
+            candle(1, 11, 12, 10, 10),
+            candle(2, 10, 12, 9.5, 11),
+            candle(3, 11, 13, 10.5, 12),
+            candle(4, 12, 12.5, 8.5, 9.5),
+        ]
+        self.assertEqual(watcher.check_pattern_1(setup)[0], "P1_BEAR")
+
+        before_cross = setup[:-1] + [candle(4, 12, 12.5, 10.1, 10.5)]
+        self.assertEqual(watcher.check_pattern_1(before_cross)[0], "P1_BEAR")
+
+    def test_pattern_1_rejects_setup_that_left_the_zone_before_confirmation(self):
+        candles = [
+            candle(1, 9, 10, 8, 10),
+            candle(2, 12, 12.5, 10.5, 11),
+            candle(3, 11, 11.5, 10, 10.5),
+            candle(4, 10.5, 12, 10, 11.5),
+        ]
+        self.assertIsNone(watcher.check_pattern_1(candles))
 
     def test_pattern_2_detects_bullish_and_bearish_engulfing(self):
-        cfg = {"min_pullback_candles": 1, "max_pullback_candles": 4}
+        cfg = {"min_pullback_candles": 1}
         bullish = [candle(1, 12, 13, 11, 11.5), candle(2, 11.5, 14, 11.4, 13)]
         bearish = [candle(1, 11, 12, 10, 11.5), candle(2, 11.5, 11.6, 9, 10)]
 
         self.assertEqual(watcher.check_pattern_2(bullish, cfg)[0], "P2_BULL")
         self.assertEqual(watcher.check_pattern_2(bearish, cfg)[0], "P2_BEAR")
+
+    def test_pattern_2_accepts_pullbacks_longer_than_four_candles(self):
+        cfg = {"min_pullback_candles": 1}
+        bearish_pullback = [
+            candle(i, 10 + i, 11 + i, 8 + i, 9 + i)
+            for i in range(9)
+        ]
+        bullish_confirmation = candle(10, 17, 20, 16, 19)
+        self.assertEqual(
+            watcher.check_pattern_2(bearish_pullback + [bullish_confirmation], cfg)[0],
+            "P2_BULL",
+        )
+
+        bullish_pullback = [
+            candle(i, 10 + i, 12 + i, 9 + i, 11 + i)
+            for i in range(9)
+        ]
+        bearish_confirmation = candle(10, 12, 13, 8, 9)
+        self.assertEqual(
+            watcher.check_pattern_2(bullish_pullback + [bearish_confirmation], cfg)[0],
+            "P2_BEAR",
+        )
 
     def test_load_save_json_round_trip(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -280,15 +317,16 @@ class WatcherTests(unittest.TestCase):
         config = {
             "watchlist": ["ETHUSD"],
             "pattern1": {"enabled": True},
-            "pattern2": {"enabled": True, "min_pullback_candles": 1, "max_pullback_candles": 4},
+            "pattern2": {"enabled": True, "min_pullback_candles": 1},
             "ntfy_topic": "test-topic",
         }
         candles = [
             candle(i, 10 + i * 0.1, 11 + i * 0.1, 9 + i * 0.1, 10.5 + i * 0.1)
             for i in range(20)
         ]
-        candles[-2] = candle(19, 10.2, 12, 8.2, 9.8)
-        candles[-1] = candle(20, 10.2, 13, 10.1, 12)
+        candles[-3] = candle(18, 9, 13, 8, 12.2)
+        candles[-2] = candle(19, 12.2, 12.5, 10, 11)
+        candles[-1] = candle(20, 11, 13, 10.5, 12.5)
 
         with tempfile.TemporaryDirectory() as directory:
             config_path = os.path.join(directory, "config.json")
@@ -381,14 +419,14 @@ class WatcherTests(unittest.TestCase):
             "pattern2": {
                 "enabled": False,
                 "min_pullback_candles": 1,
-                "max_pullback_candles": 4,
             },
             "ntfy_topic": "test-topic",
         }
         candles = [
-            candle(1000, 12, 13, 9, 10),
-            candle(2000, 10, 14, 9, 13),
-            candle(3000, 13, 14, 8, 9),
+            candle(1000, 9, 13, 8, 12),
+            candle(2000, 12, 14, 9, 11),
+            candle(3000, 11, 14, 10, 13),
+            candle(4000, 13, 14, 8, 9),
         ]
 
         with tempfile.TemporaryDirectory() as directory:
@@ -433,7 +471,7 @@ class WatcherTests(unittest.TestCase):
             with open(log_path) as file:
                 logs = json.load(file)
 
-        self.assertEqual(state["ETHUSD_5m"], "3000")
+        self.assertEqual(state["ETHUSD_5m"], "4000")
         self.assertNotIn("_pending_alerts", state)
         self.assertEqual(len(logs), 1)
         self.assertEqual(
@@ -452,8 +490,8 @@ class WatcherTests(unittest.TestCase):
             "pattern2": {"enabled": False},
         }
         candles = [
-            candle(1000, 12, 13, 9, 10),
-            candle(2000, 10, 14, 9, 13),
+            candle(1000, 9, 13, 8, 12),
+            candle(2000, 12, 14, 9, 13),
         ]
 
         with (
@@ -537,7 +575,6 @@ class WatcherTests(unittest.TestCase):
             "pattern2": {
                 "enabled": False,
                 "min_pullback_candles": 1,
-                "max_pullback_candles": 4,
             },
             "ntfy_topic": "test-topic",
         }
@@ -545,8 +582,9 @@ class WatcherTests(unittest.TestCase):
             candle(i, 10 + i * 0.1, 11 + i * 0.1, 9 + i * 0.1, 10.5 + i * 0.1)
             for i in range(20)
         ]
-        candles[-2] = candle(19, 10.2, 12, 8.2, 9.8)
-        candles[-1] = candle(20, 10.2, 13, 10.1, 12)
+        candles[-3] = candle(18, 9, 13, 8, 12.2)
+        candles[-2] = candle(19, 12.2, 12.5, 10, 11)
+        candles[-1] = candle(20, 11, 13, 10.5, 12.5)
         notification_barrier = threading.Barrier(2)
 
         def send_push(**kwargs):
@@ -632,13 +670,13 @@ class WatcherTests(unittest.TestCase):
             "pattern2": {
                 "enabled": False,
                 "min_pullback_candles": 1,
-                "max_pullback_candles": 4,
             },
             "ntfy_topic": "test-topic",
         }
         candles = [
-            candle(1000, 12, 13, 9, 10),
-            candle(2000, 10, 14, 9, 13),
+            candle(1000, 9, 13, 8, 12),
+            candle(2000, 12, 14, 9, 11),
+            candle(3000, 11, 14, 10, 13),
         ]
 
         with tempfile.TemporaryDirectory() as directory:
@@ -686,7 +724,7 @@ class WatcherTests(unittest.TestCase):
             send_push.assert_called_once_with(
                 topic="test-topic",
                 title="ETHUSD BULL (5m)",
-                message="ETHUSD BULL (5m)\nSetup completed: 1970-01-01 01:01:02 WAT",
+                message="ETHUSD BULL (5m)\nSetup completed: 1970-01-01 01:01:03 WAT",
                 priority="low",
             )
             with open(state_path) as file:

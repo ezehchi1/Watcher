@@ -19,6 +19,16 @@ signals and stale pending notifications are skipped, not delivered later in a
 batch. Failed sends stay pending only while the same candle remains newest and
 fresh.
 
+Pattern 1 detects a body-only reversal around the close of the nearest pullback
+candle (the same level as the open of the first candle continuing away from
+that pullback). After a bullish pullback, bearish continuation closes must stay
+below this level; a final bullish candle triggers whether its close crosses
+that level or remains below it. Sell setups mirror those colors and levels.
+Pattern 2 confirms when a reversal
+candle closes beyond the relevant open of the preceding consecutive
+opposite-color pullback candles. It requires at least one pullback candle and
+has no maximum count.
+
 GitHub Actions controls when scheduled runs are started. The workflow cannot
 reboot or force GitHub's scheduler to start a delayed run sooner.
 

@@ -160,55 +160,57 @@ def is_bearish(c) -> bool:
 
 
 def check_pattern_1(candles, index=-1):
-    """Alert when a same-color close first breaks the previous opposite candle's body."""
+    """Alert when the final reversal candle closes after an in-zone continuation."""
     current_index = index if index >= 0 else len(candles) + index
     curr_c = candles[current_index]
     if is_bullish(curr_c):
         direction = "BULL"
-        opposite = is_bearish
-        same_direction = is_bullish
-        boundary = max
+        continuation = is_bearish
+        pullback = is_bullish
         label = "Bullish Body Break"
     elif is_bearish(curr_c):
         direction = "BEAR"
-        opposite = is_bullish
-        same_direction = is_bearish
-        boundary = min
+        continuation = is_bullish
+        pullback = is_bearish
         label = "Bearish Body Break"
     else:
         return None
 
-    prev_idx = current_index - 1
-    while prev_idx >= 0 and same_direction(candles[prev_idx]):
-        prev_idx -= 1
-    if prev_idx < 0 or not opposite(candles[prev_idx]):
+    continuation_start = current_index - 1
+    while continuation_start >= 0 and continuation(candles[continuation_start]):
+        continuation_start -= 1
+    if continuation_start < 0 or continuation_start == current_index - 1:
         return None
 
-    opposite_candle = candles[prev_idx]
-    level = boundary(opposite_candle["open"], opposite_candle["close"])
-    previous_close = candles[current_index - 1]["close"]
+    pullback_index = continuation_start
+    if not pullback(candles[pullback_index]):
+        return None
+
+    level = candles[pullback_index]["close"]
+    continuation_candles = candles[continuation_start + 1 : current_index]
     if direction == "BULL":
-        broke_body = curr_c["close"] > level
-        already_broke = previous_close > level
+        stayed_in_zone = all(
+            candle_data["close"] < level for candle_data in continuation_candles
+        )
     else:
-        broke_body = curr_c["close"] < level
-        already_broke = previous_close < level
-    if broke_body and not already_broke:
-        return (f"P1_{direction}", label)
-    return None
+        stayed_in_zone = all(
+            candle_data["close"] > level for candle_data in continuation_candles
+        )
+    if not stayed_in_zone:
+        return None
+
+    return (f"P1_{direction}", label)
 
 
 def check_pattern_2(candles, cfg, index=-1):
-    """Confirmed candle engulfs the immediate preceding same-color pullback candle(s)."""
+    """Confirmed candle engulfs the full consecutive same-color pullback."""
     current_index = index if index >= 0 else len(candles) + index
     curr_c = candles[current_index]
     min_k = cfg["min_pullback_candles"]
-    max_k = cfg["max_pullback_candles"]
 
     if is_bearish(curr_c):
-        # Count consecutive bullish (green) pullback candles before curr_c
         pullback = []
-        for idx in range(current_index - 1, max(-1, current_index - 1 - max_k), -1):
+        for idx in range(current_index - 1, -1, -1):
             if is_bullish(candles[idx]):
                 pullback.append(candles[idx])
             else:
@@ -219,9 +221,8 @@ def check_pattern_2(candles, cfg, index=-1):
                 return ("P2_BEAR", f"Bearish Engulfing ({len(pullback)} pullback)")
 
     elif is_bullish(curr_c):
-        # Count consecutive bearish (red) pullback candles before curr_c
         pullback = []
-        for idx in range(current_index - 1, max(-1, current_index - 1 - max_k), -1):
+        for idx in range(current_index - 1, -1, -1):
             if is_bearish(candles[idx]):
                 pullback.append(candles[idx])
             else:

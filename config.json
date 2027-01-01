@@ -11,8 +11,7 @@
   },
   "pattern2": {
     "enabled": true,
-    "min_pullback_candles": 1,
-    "max_pullback_candles": 4
+    "min_pullback_candles": 1
   },
   "ntfy_topic": "No2Screen"
 }
