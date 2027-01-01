@@ -1,5 +1,20 @@
 [
   {
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
     "symbol": "SUIUSD"
   },
   {
@@ -283,20 +298,5 @@
   },
   {
     "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "AVAXUSD"
-  },
-  {
-    "symbol": "LTCUSD"
-  },
-  {
-    "symbol": "SOLUSD"
-  },
-  {
-    "symbol": "LINKUSD"
-  },
-  {
-    "symbol": "DOGEUSD"
   }
 ]
