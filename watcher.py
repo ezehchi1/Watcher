@@ -312,12 +312,14 @@ def process_pair(symbol, timeframe, config, previous_id, pending_alerts, topic):
     except Exception as e:
         return {
             "symbol": symbol,
+            "timeframe": timeframe,
             "error": f"Error fetching {key}: {e}",
             "pending_alerts": pending_alerts,
         }
     if not candles:
         return {
             "symbol": symbol,
+            "timeframe": timeframe,
             "error": f"Error fetching {key}: no closed candles returned",
             "pending_alerts": pending_alerts,
         }
@@ -349,6 +351,7 @@ def process_pair(symbol, timeframe, config, previous_id, pending_alerts, topic):
         except (TypeError, ValueError):
             return {
                 "symbol": symbol,
+                "timeframe": timeframe,
                 "error": f"Invalid saved candle cursor for {key}: {previous_id!r}",
                 "pending_alerts": pending_alerts,
             }

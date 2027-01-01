@@ -474,6 +474,39 @@ class WatcherTests(unittest.TestCase):
         self.assertEqual(result["cursor"], "2000")
         self.assertEqual(result["new_alerts"], [])
 
+    def test_process_pair_includes_timeframe_when_fetch_fails(self):
+        with patch.object(
+            watcher,
+            "fetch_klines",
+            side_effect=RuntimeError("provider unavailable"),
+        ):
+            result = watcher.process_pair(
+                "ETHUSD",
+                "15m",
+                {},
+                None,
+                [],
+                "test-topic",
+            )
+
+        self.assertEqual(result["symbol"], "ETHUSD")
+        self.assertEqual(result["timeframe"], "15m")
+        self.assertIn("provider unavailable", result["error"])
+
+    def test_process_pair_includes_timeframe_when_no_candles_return(self):
+        with patch.object(watcher, "fetch_klines", return_value=[]):
+            result = watcher.process_pair(
+                "ETHUSD",
+                "1h",
+                {},
+                None,
+                [],
+                "test-topic",
+            )
+
+        self.assertEqual(result["timeframe"], "1h")
+        self.assertEqual(result["error"], "Error fetching ETHUSD_1h: no closed candles returned")
+
     def test_process_symbol_scans_each_timeframe_with_its_own_cursor(self):
         cursors = {"5m": "500", "15m": "1500", "1h": "3600"}
         pending = {"5m": [], "15m": [], "1h": []}
