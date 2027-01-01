@@ -1,5 +1,8 @@
 [
   {
+    "symbol": "EURAUD"
+  },
+  {
     "symbol": "ETHUSD"
   },
   {
@@ -295,8 +298,5 @@
   },
   {
     "symbol": "UNIUSD"
-  },
-  {
-    "symbol": "BTCUSD"
   }
 ]
