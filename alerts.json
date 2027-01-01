@@ -1,5 +1,26 @@
 [
   {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
+    "symbol": "BTCUSD"
+  },
+  {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "XRPUSD"
+  },
+  {
     "symbol": "BTCUSD"
   },
   {
@@ -277,26 +298,5 @@
   },
   {
     "symbol": "EURCAD"
-  },
-  {
-    "symbol": "USDCAD"
-  },
-  {
-    "symbol": "GBPUSD"
-  },
-  {
-    "symbol": "USDCHF"
-  },
-  {
-    "symbol": "XLMUSD"
-  },
-  {
-    "symbol": "HBARUSD"
-  },
-  {
-    "symbol": "SUIUSD"
-  },
-  {
-    "symbol": "XRPUSD"
   }
 ]
