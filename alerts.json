@@ -1,5 +1,17 @@
 [
   {
+    "symbol": "BTCUSD"
+  },
+  {
+    "symbol": "SUIUSD"
+  },
+  {
+    "symbol": "XRPUSD"
+  },
+  {
+    "symbol": "ETHUSD"
+  },
+  {
     "symbol": "ETHUSD"
   },
   {
@@ -283,18 +295,6 @@
   },
   {
     "symbol": "BTCUSD"
-  },
-  {
-    "symbol": "ETHUSD"
-  },
-  {
-    "symbol": "SUIUSD"
-  },
-  {
-    "symbol": "SUIUSD"
-  },
-  {
-    "symbol": "ETHUSD"
   },
   {
     "symbol": "ETHUSD"
